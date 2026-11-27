@@ -2711,7 +2711,14 @@
 
     // Smooth Content Swap Function
     const applyNewContent = () => {
-      grid.innerHTML = newCardsHtml;
+      grid.style.opacity = "0";
+      grid.style.transition = "opacity 0.15s ease";
+      setTimeout(() => {
+        grid.innerHTML = newCardsHtml;
+        if (window.lucide) lucide.createIcons();
+        grid.style.transition = "opacity 0.3s ease";
+        grid.style.opacity = "1";
+      }, 40);
       grid.classList.remove('grid-transition-out');
       grid.classList.add('grid-transition-in');
       if (window.lucide) {

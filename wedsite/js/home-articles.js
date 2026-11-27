@@ -11,6 +11,7 @@
   'use strict';
 
   let allHomeArticles = [];
+  let currentArticleCategory = "all";
   let currentHomePage = 1;
   const itemsPerPage = 8;
   let lastRenderedArticlesJson = '';
@@ -215,7 +216,19 @@
 
     if (!grid || !allHomeArticles || allHomeArticles.length === 0) return;
 
-    const totalPages = Math.max(1, Math.ceil(allHomeArticles.length / itemsPerPage));
+    let filteredArticles = allHomeArticles;
+    if (currentArticleCategory && currentArticleCategory !== 'all') {
+      filteredArticles = allHomeArticles.filter(post => {
+        const cat = (post.categorySlug || post.category || post.categoryKey || '').toLowerCase();
+        if (currentArticleCategory === 'tech') return cat.includes('tech') || cat.includes('gear');
+        if (currentArticleCategory === 'audio') return cat.includes('audio') || cat.includes('sound') || cat.includes('headphone');
+        if (currentArticleCategory === 'smarthome') return cat.includes('smart') || cat.includes('home') || cat.includes('iot');
+        if (currentArticleCategory === 'computing') return cat.includes('comput') || cat.includes('gaming') || cat.includes('pc') || cat.includes('laptop');
+        if (currentArticleCategory === 'edc') return cat.includes('edc') || cat.includes('desk');
+        return cat.includes(currentArticleCategory);
+      });
+    }
+    const totalPages = Math.max(1, Math.ceil(filteredArticles.length / itemsPerPage));
     if (page < 1) page = 1;
     if (page > totalPages) page = totalPages;
     currentHomePage = page;
@@ -370,6 +383,16 @@
 
     // Smooth Content Swap Function
     const applyNewContent = () => {
+      grid.style.opacity = '0';
+      grid.style.transition = 'opacity 0.15s ease';
+      setTimeout(() => {
+        grid.innerHTML = newCardsHtml;
+        if (window.safeCreateIcons) window.safeCreateIcons();
+        else if (window.lucide) lucide.createIcons();
+        grid.style.transition = 'opacity 0.3s ease';
+        grid.style.opacity = '1';
+      }, 40);
+      return;
       grid.innerHTML = newCardsHtml;
       grid.classList.remove('grid-transition-out');
       grid.classList.add('grid-transition-in');
@@ -519,8 +542,30 @@
   /**
    * Global Page Change Handler
    */
+  
+  /**
+   * Filter Home Articles by Category (Zero Page Reload)
+   */
+  window.filterHomeArticles = function(categoryKey) {
+    currentArticleCategory = categoryKey;
+    currentHomePage = 1;
+
+    // Update active pill styling
+    const pills = document.querySelectorAll('#home-article-pills .home-art-pill');
+    pills.forEach(p => {
+      const cat = p.getAttribute('data-art-cat');
+      if (cat === categoryKey) {
+        p.className = 'home-art-pill flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white shadow-md shadow-cyan-500/25 transition-all cursor-pointer whitespace-nowrap';
+      } else {
+        p.className = 'home-art-pill flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 transition-all cursor-pointer whitespace-nowrap';
+      }
+    });
+
+    renderHomePage(1, false);
+  };
+
   window.goToHomeArticlesPage = function(pageNumber) {
-    renderHomePage(pageNumber, true);
+    renderHomePage(pageNumber, false);
   };
 
   /**

@@ -1,3 +1,104 @@
+
+// -------------------------------------------------------------
+// Interactive In-Page Product Filtering (Zero Page Reload)
+// -------------------------------------------------------------
+function renderHomeProductsGrid(items, container) {
+  if (!container) return;
+  const lang = (typeof window.getCurrentLanguage === 'function') ? window.getCurrentLanguage() : (localStorage.getItem('blog_lang') || 'en');
+  const isVND = (localStorage.getItem('preferred_currency') === 'VND') || (typeof window.getCurrentCurrency === 'function' && window.getCurrentCurrency() === 'VND');
+
+  if (!items || !items.length) {
+    container.style.opacity = '0';
+    container.style.transition = 'opacity 0.15s ease';
+    setTimeout(() => {
+      container.innerHTML = '<div class="col-span-full py-12 text-center bg-white dark:bg-[#0d1322] rounded-3xl border border-slate-200 dark:border-slate-800"><p class="text-sm font-bold text-slate-600 dark:text-slate-300">No products found in this category.</p></div>';
+      container.style.transition = 'opacity 0.3s ease';
+      container.style.opacity = '1';
+    }, 40);
+    return;
+  }
+
+  container.style.opacity = '0';
+  container.style.transition = 'opacity 0.15s ease';
+
+  setTimeout(() => {
+    container.innerHTML = items.map(prod => {
+      const title = (lang === 'vi' && prod.titleVi) ? prod.titleVi : ((lang === 'zh' && prod.titleZh) ? prod.titleZh : (prod.titleEn || prod.title));
+      const desc = (lang === 'vi' && prod.descriptionVi) ? prod.descriptionVi : ((lang === 'zh' && prod.descriptionZh) ? prod.descriptionZh : (prod.descriptionEn || prod.description));
+      const cat = (lang === 'vi' && prod.categoryVi) ? prod.categoryVi : ((lang === 'zh' && prod.categoryZh) ? prod.categoryZh : (prod.categoryEn || prod.category));
+      const shop = prod.shopName || prod.brand || 'Partner Store';
+      const rating = prod.rating || 9.8;
+      const affLink = prod.affiliateUrl || 'https://amazon.com';
+      const reviewUrl = prod.reviewUrl || '';
+
+      const toNum = (v) => {
+        if (typeof v === 'number') return isNaN(v) ? 0 : v;
+        if (!v) return 0;
+        const n = parseFloat(String(v).replace(/[^0-9.]/g, ''));
+        return isNaN(n) ? 0 : n;
+      };
+      const pUsd = toNum(prod.priceUsd);
+      const pVnd = toNum(prod.price);
+      const opUsd = toNum(prod.originalPriceUsd);
+      const opVnd = toNum(prod.originalPrice);
+
+      let priceStr = '';
+      let origStr = '';
+      if (!isVND) {
+        const finalUsd = pUsd > 0 ? pUsd : (pVnd > 0 ? pVnd / 25000 : 0);
+        priceStr = '$' + finalUsd.toFixed(2);
+        const finalOrigUsd = opUsd > 0 ? opUsd : (opVnd > 0 ? opVnd / 25000 : 0);
+        origStr = finalOrigUsd > 0 ? '$' + finalOrigUsd.toFixed(2) : '';
+      } else {
+        const finalVnd = pVnd > 0 ? pVnd : (pUsd > 0 ? Math.round(pUsd * 25000) : 0);
+        priceStr = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(finalVnd);
+        const finalOrigVnd = opVnd > 0 ? opVnd : (opUsd > 0 ? Math.round(opUsd * 25000) : 0);
+        origStr = finalOrigVnd > 0 ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(finalOrigVnd) : '';
+      }
+
+      const discBadge = prod.discountPercent ? '<span class="bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 text-[10px] font-bold px-2 py-0.5 rounded-full font-mono shadow-xs">' + (prod.discountPercent.startsWith('-') ? '' : '-') + prod.discountPercent + '</span>' : '';
+      const readRevText = (lang === 'vi') ? 'Xem Review' : ((lang === 'zh') ? '阅读评测' : 'Read Review');
+      const orderNowText = (lang === 'vi') ? 'ĐẶT HÀNG' : ((lang === 'zh') ? '立即订购' : 'ORDER NOW');
+
+      return '<div class="bg-white dark:bg-[#0d1322] rounded-3xl p-5 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/60 shadow-sm flex flex-col justify-between card-hover transition-all">' +
+        '<div>' +
+          '<div class="flex justify-between items-center mb-3">' +
+            '<span class="text-xs font-bold text-cyan-500 uppercase">' + escapeHtml(cat) + '</span>' +
+            discBadge +
+          '</div>' +
+          '<div class="overflow-hidden rounded-2xl mb-3.5 bg-slate-900 aspect-[16/11] flex items-center justify-center">' +
+            '<img src="' + prod.image + '" alt="' + escapeHtml(title) + '" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.src=\'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80\'">' +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-1.5 mb-2">' +
+            '<a href="shop.html?shop=' + encodeURIComponent(shop) + '" class="inline-flex items-center gap-1 text-[10px] font-extrabold text-cyan-300 bg-cyan-950/90 border border-cyan-500/40 px-2 py-0.5 rounded-lg truncate" title="' + escapeHtml(shop) + '">' +
+              '<i data-lucide="store" class="w-3 h-3 text-cyan-400"></i> ' + escapeHtml(shop) +
+            '</a>' +
+            '<span class="text-[10px] font-black text-amber-400 flex items-center gap-0.5"><i data-lucide="star" class="w-3 h-3 fill-amber-400"></i> ' + rating + '</span>' +
+          '</div>' +
+          '<h4 class="font-bold text-slate-900 dark:text-white text-sm line-clamp-2 leading-snug hover:text-cyan-400 transition-colors">' + escapeHtml(title) + '</h4>' +
+          '<p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">' + escapeHtml(desc) + '</p>' +
+        '</div>' +
+        '<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800/80">' +
+          '<div class="flex items-baseline justify-between mb-3">' +
+            '<span class="text-lg font-black text-cyan-400 price-val font-display font-mono" data-vnd="' + priceStr + '" data-usd="' + priceStr + '">' + priceStr + '</span>' +
+            (origStr ? '<span class="text-xs text-slate-400 line-through strike-val font-medium">' + origStr + '</span>' : '') +
+          '</div>' +
+          '<div class="grid ' + (reviewUrl ? 'grid-cols-2' : 'grid-cols-1') + ' gap-2">' +
+            (reviewUrl ? '<a href="' + escapeHtml(reviewUrl) + '" class="py-2.5 px-2 rounded-xl bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 text-slate-700 dark:text-cyan-300 font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-slate-300 dark:border-slate-800 hover:border-cyan-500/40 shadow-2xs text-center"><span>' + readRevText + '</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5 flex-shrink-0"></i></a>' : '') +
+            '<a href="' + affLink + '" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-cyan-500/25 active:scale-95 whitespace-nowrap transition-all text-center"><span>' + orderNowText + '</span> <i data-lucide="external-link" class="w-3.5 h-3.5 flex-shrink-0"></i></a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    if (window.safeCreateIcons) window.safeCreateIcons();
+    else if (window.lucide) lucide.createIcons();
+
+    container.style.transition = 'opacity 0.3s ease';
+    container.style.opacity = '1';
+  }, 40);
+}
+
 // Main JavaScript for Monetization Blog
 document.addEventListener('DOMContentLoaded', () => {
   initPageTransitions();
@@ -2378,6 +2479,59 @@ function initIndexCategoryPills() {
       };
 
       applyCounts();
+
+      // Setup In-Page Interactive Smooth Filtering for Curated Products
+      window.allHomeProducts = products;
+      const homePillsContainer = document.getElementById('home-category-pills');
+      const homeProductsGrid = document.getElementById('home-featured-products-grid') || document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-4.gap-5');
+
+      if (homePillsContainer && homeProductsGrid) {
+        if (!homeProductsGrid.id) homeProductsGrid.id = 'home-featured-products-grid';
+        const pills = homePillsContainer.querySelectorAll('a[href*="cat="]');
+        pills.forEach(pill => {
+          pill.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Extract category key
+            const href = pill.getAttribute('href') || '';
+            const cat = href.split('cat=')[1] || 'all';
+
+            // Update active pill UI styling
+            pills.forEach(p => {
+              p.className = 'flex-shrink-0 snap-start px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 transition-all whitespace-nowrap cursor-pointer';
+            });
+            pill.className = 'flex-shrink-0 snap-start px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white shadow-md shadow-cyan-500/25 transition-all whitespace-nowrap cursor-pointer';
+
+            // Filter products
+            const matching = products.filter(p => {
+              if (cat === 'all') return true;
+              const pCat = (p.categoryKey || p.categorySlug || p.category || '').toLowerCase();
+              const isDig = p.isPhysical === false || ['saas', 'ebooks', 'presets', 'templates', 'courses', 'digital'].includes(pCat);
+              if (cat === 'physical') return !isDig;
+              if (cat === 'digital') return isDig;
+              if (pCat === cat) return true;
+              if (cat === 'audio' && (pCat.includes('audio') || pCat.includes('tech') || pCat.includes('sound'))) return true;
+              if (cat === 'smarthome' && (pCat.includes('smart') || pCat.includes('home') || pCat.includes('iot'))) return true;
+              if (cat === 'edc' && (pCat.includes('edc') || pCat.includes('desk'))) return true;
+              if (cat === 'computing' && (pCat.includes('comput') || pCat.includes('gaming') || pCat.includes('pc') || pCat.includes('laptop'))) return true;
+              if (cat === 'wearables' && (pCat.includes('wear') || pCat.includes('watch'))) return true;
+              if (cat === 'robotics' && (pCat.includes('robot') || pCat.includes('drone'))) return true;
+              if (cat === 'cameras' && (pCat.includes('camera') || pCat.includes('video'))) return true;
+              if (cat === 'power' && (pCat.includes('power') || pCat.includes('charging'))) return true;
+              if (cat === 'saas' && (pCat.includes('saas') || pCat.includes('ai'))) return true;
+              if (cat === 'ebooks' && (pCat.includes('ebook') || pCat.includes('book'))) return true;
+              if (cat === 'presets' && pCat.includes('preset')) return true;
+              if (cat === 'templates' && pCat.includes('template')) return true;
+              if (cat === 'courses' && pCat.includes('course')) return true;
+              return false;
+            });
+
+            const displayItems = matching.slice(0, 8);
+            renderHomeProductsGrid(displayItems, homeProductsGrid);
+          });
+        });
+      }
+
       window.addEventListener('languageChanged', applyCounts);
     })
     .catch(err => console.debug('Catalog category dynamic sync skipped:', err));

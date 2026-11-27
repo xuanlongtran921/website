@@ -1607,14 +1607,18 @@ function renderShopPage() {
 
   // Smooth Content Swap Function
   const applyNewProds = () => {
-    container.innerHTML = prodsHtml;
-    container.classList.remove('grid-transition-out');
-    container.classList.add('grid-transition-in');
-    renderShopPagination(totalPages);
-    if (window.lucide) {
-      lucide.createIcons();
-    }
-    preloadAdjacentShopImages(currentPage);
+    container.style.opacity = '0';
+    container.style.transition = 'opacity 0.15s ease';
+    setTimeout(() => {
+      container.innerHTML = prodsHtml;
+      renderShopPagination(totalPages);
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+      container.style.transition = 'opacity 0.3s ease';
+      container.style.opacity = '1';
+      preloadAdjacentShopImages(currentPage);
+    }, 40);
   };
 
   // Instant seamless swap without blank pause

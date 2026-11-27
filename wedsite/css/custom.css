@@ -821,3 +821,19 @@ main.max-w-7xl .lg\:col-span-5 .price-val.text-4xl,
 }
 
 
+
+
+/* Smooth Transition System: Silk Opacity Fade & Smooth Anchor Scrolling */
+html {
+  scroll-behavior: smooth !important;
+  scroll-padding-top: 80px;
+}
+
+.smooth-content-fade {
+  transition: opacity 0.3s ease !important;
+  will-change: opacity;
+}
+
+.home-art-pill, .filter-btn, .category-filter-btn {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}

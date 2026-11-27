@@ -433,6 +433,28 @@
       </a>
     </div>
 
+    
+    <!-- In-Page Article Category Filter Pills: Zero-Reload Seamless Filtering -->
+    <div id="home-article-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 mb-6 scroll-smooth snap-x">
+      <button type="button" onclick="window.filterHomeArticles('all')" data-art-cat="all" class="home-art-pill flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white shadow-md shadow-cyan-500/25 transition-all cursor-pointer whitespace-nowrap">
+        <span>All Articles</span>
+      </button>
+      <button type="button" onclick="window.filterHomeArticles('tech')" data-art-cat="tech" class="home-art-pill flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 transition-all cursor-pointer whitespace-nowrap">
+        <span>Tech Gear</span>
+      </button>
+      <button type="button" onclick="window.filterHomeArticles('audio')" data-art-cat="audio" class="home-art-pill flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 transition-all cursor-pointer whitespace-nowrap">
+        <span>Audio & Sound</span>
+      </button>
+      <button type="button" onclick="window.filterHomeArticles('smarthome')" data-art-cat="smarthome" class="home-art-pill flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 transition-all cursor-pointer whitespace-nowrap">
+        <span>Smart Home</span>
+      </button>
+      <button type="button" onclick="window.filterHomeArticles('computing')" data-art-cat="computing" class="home-art-pill flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 transition-all cursor-pointer whitespace-nowrap">
+        <span>Computing</span>
+      </button>
+      <button type="button" onclick="window.filterHomeArticles('edc')" data-art-cat="edc" class="home-art-pill flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 transition-all cursor-pointer whitespace-nowrap">
+        <span>Desk Setup</span>
+      </button>
+    </div>
     <div id="home-articles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
       <!-- Article: Sony WH-1000XM5 In-Depth Review: The Undisputed King of Noise-Canceling in 2026 -->
       <article class="bg-white dark:bg-[#120a26] rounded-2xl border border-purple-200/80 dark:border-purple-800/60 overflow-hidden shadow-sm card-hover flex flex-col justify-between group">
