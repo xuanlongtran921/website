@@ -146,25 +146,19 @@
       if (!isNaN(p) && p > 0) currentHomePage = p;
     }
 
-    // 0ms SWR Cache Hydration: Render immediately from localStorage if available
+    // Clear obsolete cache so authoritative fresh data from server is always loaded
     try {
-      const cached = localStorage.getItem('smartpicks_home_articles_cache');
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          allHomeArticles = parsed;
-          lastRenderedArticlesJson = cached;
-          window.allHomeArticles = allHomeArticles;
-          renderHomePage(currentHomePage, false);
-        }
-      }
+      localStorage.removeItem('smartpicks_home_articles_cache');
+      localStorage.removeItem('techpicks_home_articles_cache');
+      localStorage.removeItem('GearPulse_home_articles_cache');
+      localStorage.removeItem('home_articles_cache');
     } catch (e) {}
 
     // Fetch live posts from API / Static JSON with cache busting and fallback
     try {
-      let res = await fetch('data/posts.json?t=' + Date.now()).catch(() => null);
+      let res = await fetch('data/posts.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null);
       if (!res || !res.ok) {
-        res = await fetch('/api/posts?t=' + Date.now()).catch(() => null);
+        res = await fetch('/api/posts?t=' + Date.now(), { cache: 'no-store' }).catch(() => null);
       }
       if (res && res.ok) {
         const raw = await res.json();
@@ -178,13 +172,16 @@
         if (flat.length > 0) {
           allHomeArticles = flat;
           const newJson = JSON.stringify(flat);
-          try { localStorage.setItem('smartpicks_home_articles_cache', newJson); } catch (e) {}
 
           // Only re-render if data has changed compared to cached version
           if (newJson !== lastRenderedArticlesJson) {
             lastRenderedArticlesJson = newJson;
             window.allHomeArticles = allHomeArticles;
-            renderHomePage(currentHomePage, false);
+            const existingArticles = grid ? grid.querySelectorAll('article').length : 0;
+            // Only re-render if DOM was empty or user navigated past page 1
+            if (existingArticles === 0 || currentHomePage > 1) {
+              renderHomePage(currentHomePage, false);
+            }
             preloadAdjacentImages(currentHomePage);
           }
         }
@@ -382,13 +379,9 @@
       preloadAdjacentImages(currentHomePage);
     };
 
-    if (grid.children.length > 0 && scrollToSection) {
-      grid.classList.remove('grid-transition-in');
-      grid.classList.add('grid-transition-out');
-      setTimeout(applyNewContent, 75);
-    } else {
-      applyNewContent();
-    }
+    // Instant smooth swap without blank flash or 75ms lag
+    grid.classList.remove('grid-transition-out');
+    applyNewContent();
 
     // Render Pagination Controls
     if (paginationContainer && paginationInfo && paginationButtons) {
