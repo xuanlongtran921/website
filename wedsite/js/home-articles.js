@@ -247,7 +247,7 @@
       const excerpt = getPostField(post, 'excerpt');
       const detailUrl = getPostDetailUrl(post);
       const affLink = post.affiliateLink || '#';
-      const rating = post.rating || '9.6';
+      const rating = post.rating || '4.8';
       const date = post.date || 'Sep 2026';
       const readTime = post.readTime || '8 min read';
       const brand = post.brand || '';

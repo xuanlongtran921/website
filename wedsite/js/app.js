@@ -27,7 +27,7 @@ function renderHomeProductsGrid(items, container) {
       const desc = (lang === 'vi' && prod.descriptionVi) ? prod.descriptionVi : ((lang === 'zh' && prod.descriptionZh) ? prod.descriptionZh : (prod.descriptionEn || prod.description));
       const cat = (lang === 'vi' && prod.categoryVi) ? prod.categoryVi : ((lang === 'zh' && prod.categoryZh) ? prod.categoryZh : (prod.categoryEn || prod.category));
       const shop = prod.shopName || prod.brand || 'Partner Store';
-      const rating = prod.rating || 9.8;
+      const rating = prod.rating || 4.8;
       const affLink = prod.affiliateUrl || 'https://amazon.com';
       const reviewUrl = prod.reviewUrl || '';
 

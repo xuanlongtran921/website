@@ -261,7 +261,7 @@
             </span>
             <div id="product-card-rating" class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-500 font-black text-xs">
               <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
-              <span>9.6 / 10</span>
+              <span>4.8 / 5</span>
             </div>
           </div>
 
@@ -325,7 +325,7 @@
           <!-- Hidden sidebar fallback elements to prevent JS error -->
           <div class="hidden">
             <img id="sidebar-img" src="" alt="">
-            <span id="sidebar-rating">9.6</span>
+            <span id="sidebar-rating">4.8</span>
             <div id="sidebar-title"></div>
             <div id="sidebar-price"></div>
             <a id="sidebar-aff-btn" href="#"></a>
@@ -826,7 +826,7 @@
         // Product Card
         document.getElementById('product-brand-tag').innerText = post.brand || "Editor's Choice 2026";
         document.getElementById('product-card-title').innerText = activeTitle;
-        document.getElementById('product-card-rating').innerHTML = `<i data-lucide="star" class="w-4 h-4 fill-amber-400"></i> ${post.rating || '9.6'} / 10`;
+        document.getElementById('product-card-rating').innerHTML = `<i data-lucide="star" class="w-4 h-4 fill-amber-400"></i> ${post.rating || '4.8'} / 5`;
         document.getElementById('product-card-excerpt').innerText = activeExcerpt;
 
         // Pricing

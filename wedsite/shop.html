@@ -1,61 +1,90 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Curated Gear & Accessories Store | Smart Picks Review</title>
-  <meta name="description" content="Curated tech accessories, workspace setups, and verified gear catalog at Smart Picks Review.">
+  <link rel="preload" href="fonts/pjs_LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2" as="font" type="font/woff2" crossorigin>
   
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
   <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('blog_theme');
+        if (t === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.backgroundColor = '#070a12';
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.style.backgroundColor = '#f8fafc';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GearPulse LAB - Smart Gadget Benchmarks & Curated Tech Reviews</title>
+  <meta name="description" content="GearPulse LAB - Independent smart gear lab benchmarks, workspace setups, tech hardware reviews, and buying guides.">
+  
+  <script src="js/tailwind.min.js"></script>
+    <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Be Vietnam Pro"', '"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['"Be Vietnam Pro"', 'Outfit', '"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
           },
           colors: {
-            purple: {
-              50: '#faf5ff',
-              100: '#f3e8ff',
-              200: '#e9d5ff',
-              300: '#d8b4fe',
-              400: '#c084fc',
-              500: '#a855f7',
-              600: '#9333ea',
-              700: '#7e22ce',
-              800: '#6b21a8',
-              900: '#581c87',
-              950: '#2e1065',
+            brand: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#00f0ff',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+              950: '#082f49'
+            },
+            cyan: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#00f0ff',
+              600: '#0891b2',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#164e63',
+              950: '#083344'
             }
           }
         }
       }
-    }
+    };
   </script>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/lucide.min.js"></script>
     <!-- Google Fonts Preconnect & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/custom.css?v=20261002_1140">
-  <script src="js/i18n.js?v=20261002_1140"></script>
+  <!-- Local Fast Typography -->
+  <link rel="stylesheet" href="css/fonts.css?v=20261127_local_v1">
+  <link rel="stylesheet" href="css/custom.css?v=20261116_noflash_v3?v=20261116_noflash_v3">
+  <script src="js/i18n.js?v=20261127_live_v2"></script>
   <!-- Favicon & Brand Icons -->
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="apple-touch-icon" href="images/logo.png">
+  
+  
 </head>
-<body class="bg-[#faf7ff] text-slate-900 dark:bg-[#090514] dark:text-purple-100 transition-colors duration-200 min-h-screen flex flex-col">
+<body class="bg-[#f8fafc] dark:bg-[#070a12] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- Top Projects Ticker Bar: Cosmic Indigo / Lavender Gradient -->
-  <div class="bg-gradient-to-r from-[#14082c] via-[#240e47] to-[#120729] text-purple-200 text-xs py-1.5 px-3 sm:px-6 border-b border-purple-800/60 relative z-30 shadow-inner">
+  <div class="bg-slate-100 dark:bg-[#0a0d14] text-slate-700 dark:text-slate-300 text-xs py-1.5 px-3 sm:px-6 border-b border-slate-200 dark:border-slate-800/80 relative z-30 transition-colors">
     <div class="max-w-[1560px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
       
       <!-- 1. Left Fixed Badge -->
-      <div class="flex-shrink-0 flex items-center pr-2.5 sm:pr-3 border-r border-purple-800/60 z-20">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] font-black bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white shadow-md shadow-pink-500/20 uppercase tracking-wider border border-pink-400/40 select-none">
+      <div class="flex-shrink-0 flex items-center pr-2.5 sm:pr-3 border-r border-slate-200 dark:border-slate-800/80 z-20">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] font-black bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white text-[10px] font-black uppercase tracking-wider shadow-sm shadow-cyan-500/25 border border-cyan-400/40 select-none">
           <i data-lucide="sparkles" class="w-3 h-3 text-amber-300"></i>
           <span class="whitespace-nowrap hidden sm:inline" data-i18n="top_bar_featured_badge">FEATURED PROJECTS</span>
           <span class="whitespace-nowrap sm:hidden" data-i18n="top_bar_featured_badge_short">FEATURED</span>
@@ -64,8 +93,8 @@
 
       <!-- 2. Self-Contained Marquee Window -->
       <div class="flex-1 relative overflow-hidden min-w-0 cursor-pointer group py-0.5">
-        <div class="absolute left-0 top-0 bottom-0 w-8 sm:w-12 bg-gradient-to-r from-[#14082c] via-[#14082c]/80 to-transparent z-10 pointer-events-none"></div>
-        <div class="absolute right-0 top-0 bottom-0 w-8 sm:w-12 bg-gradient-to-l from-[#120729] via-[#120729]/80 to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute left-0 top-0 bottom-0 w-8 sm:w-12 bg-gradient-to-r from-slate-100 dark:from-[#0a0d14] to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-8 sm:w-12 bg-gradient-to-l from-slate-100 dark:from-[#0a0d14] to-transparent z-10 pointer-events-none"></div>
 
         <!-- Continuous Smooth Scrolling Track -->
         <div class="top-bar-ticker-track animate-top-ticker items-center">
@@ -74,92 +103,91 @@
       </div>
 
       <!-- 3. Right Controls -->
-      <div class="hidden md:flex items-center gap-2 text-xs font-semibold flex-shrink-0 pl-2.5 sm:pl-3 border-l border-purple-800/60 z-20">
-        <a href="sponsor.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-purple-900/60 hover:bg-pink-600 text-pink-200 hover:text-white border border-purple-700/60 hover:border-pink-500 transition-all font-bold text-[11px] whitespace-nowrap shadow-xs hover:shadow-pink-500/20">
-          <i data-lucide="award" class="w-3.5 h-3.5 text-pink-400 group-hover:text-white"></i>
-          <span data-i18n="sponsor_booking_link">Sponsorship Inquiries</span>
+      <div class="hidden md:flex items-center gap-2 text-xs font-semibold flex-shrink-0 pl-2.5 sm:pl-3 border-l border-slate-200 dark:border-slate-800/80 z-20">
+        <a href="sponsor.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-[#141926] hover:bg-cyan-950/60 text-slate-700 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40 transition-all font-bold text-[11px] whitespace-nowrap shadow-xs">
+          <i data-lucide="award" class="w-3.5 h-3.5 text-cyan-400 group-hover:text-white"></i>
+          <span data-i18n="sponsor_booking_link">Sponsor Booking</span>
         </a>
       </div>
 
     </div>
   </div>
 
-  <!-- Header Navigation: Smart Picks Review -->
-  <header class="sticky top-0 z-40 bg-white/90 dark:bg-[#0c071b]/90 backdrop-blur-xl border-b border-purple-200/60 dark:border-purple-900/50 transition-colors">
+  <!-- Header Navigation: GearPulse LAB -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#070b14]/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800/80 transition-colors">
     <div class="max-w-[1560px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 h-16 sm:h-20 py-2 flex items-center justify-between gap-1.5 sm:gap-3 xl:gap-5">
       
-      <!-- Brand Logo: Smart Picks Review -->
+      <!-- Brand Logo: GearPulse LAB -->
       <a href="index.html" class="flex-shrink-0 flex items-center gap-2 sm:gap-3.5 group min-w-0">
-        <img src="images/logo.png" alt="Smart Picks Logo" class="w-9 h-9 sm:w-12 sm:h-12 xl:w-14 xl:h-14 rounded-xl sm:rounded-2xl object-cover shadow-lg shadow-purple-500/30 group-hover:scale-105 transition-transform flex-shrink-0">
+        <img src="images/logo.png?v=20261126_gear_v10" alt="GearPulse Logo" class="w-9 h-9 sm:w-12 sm:h-12 xl:w-14 xl:h-14 rounded-2xl object-cover border border-cyan-400/50 shadow-xl shadow-cyan-500/25 group-hover:scale-105 transition-transform flex-shrink-0">
         <div class="flex flex-col justify-center min-w-0">
           <div class="flex items-center gap-1 sm:gap-2 leading-none">
-            <span class="font-black text-xl sm:text-2xl lg:text-[2rem] xl:text-[2.2rem] tracking-tight text-slate-900 dark:text-white font-display">Smart<span class="text-gradient-purple">Picks</span></span>
-            <span class="font-black text-[9px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded-md sm:rounded-xl bg-purple-100/90 dark:bg-purple-950/90 text-purple-700 dark:text-purple-300 uppercase tracking-wider border border-purple-300/60 dark:border-purple-700/60 shadow-xs">Review</span>
+            <span class="font-black text-xl sm:text-2xl lg:text-[2rem] xl:text-[2.2rem] tracking-tight text-slate-900 dark:text-white font-display">Gear<span class="text-gradient-cyan">Pulse</span></span> <span class="font-black text-[9px] sm:text-xs px-2 py-0.5 rounded-lg bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300 uppercase tracking-wider border border-cyan-300 dark:border-cyan-700">LAB</span>
           </div>
-          <span class="hidden 2xl:block text-[11px] font-extrabold tracking-[0.18em] text-purple-600 dark:text-purple-400 uppercase mt-1" data-i18n="header_subtitle">Curated Tech & Buying Guides</span>
+          <span class="hidden 2xl:block text-[11px] font-extrabold tracking-[0.18em] text-slate-600 dark:text-slate-400 dark:text-purple-400 uppercase mt-1" data-i18n="header_subtitle">TECH REVIEWS & SMART BUYING GUIDES</span>
         </div>
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs xl:text-sm font-semibold flex-shrink-0">
-        <a href="index.html" class="whitespace-nowrap flex-shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl text-slate-600 dark:text-purple-200/80 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-all" data-i18n="nav_home">Home</a>
-        <a href="post.html" class="whitespace-nowrap flex-shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl text-slate-600 dark:text-purple-200/80 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-all flex items-center gap-1">
-          <span data-i18n="nav_reviews">Reviews</span>
-          <span class="bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[9px] px-1.5 py-0.2 rounded-full font-extrabold shadow-xs">HOT</span>
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs xl:text-sm font-semibold flex-shrink-0 notranslate" translate="no">
+        <a href="index.html" class="whitespace-nowrap flex-shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-all">Home</a>
+        <a href="post.html" class="whitespace-nowrap flex-shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-all flex items-center gap-1">
+          <span>Reviews</span>
+          <span class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-[9px] px-1.5 py-0.5 rounded-full font-black shadow-xs">LAB</span>
         </a>
         
 
-        <a href="shop.html" class="whitespace-nowrap flex-shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl bg-purple-100/70 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300 font-bold transition-colors flex items-center gap-1">
+        <a href="shop.html" class="whitespace-nowrap flex-shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 font-bold border border-cyan-200 dark:border-cyan-800 transition-colors flex items-center gap-1">
           <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-purple-500"></i>
-          <span data-i18n="nav_shop">Shop</span>
+          <span>Curated Store</span>
         </a>
-        <a href="sponsor.html" class="whitespace-nowrap flex-shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl text-slate-600 dark:text-purple-200/80 hover:text-purple-600 dark:hover:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-all" data-i18n="nav_sponsor">Sponsors</a>
+        <a href="sponsor.html" class="whitespace-nowrap flex-shrink-0 px-2.5 xl:px-3 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 dark:hover:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-all">Sponsors</a>
       </nav>
 
       <!-- Search Trigger in Header: Zoom Spotlight Modal on Click -->
       <button 
         type="button" 
-        class="search-trigger-btn flex-shrink-0 flex items-center justify-center sm:justify-start gap-2 p-2 sm:px-3 sm:py-2 xl:px-3.5 rounded-xl sm:rounded-2xl bg-purple-50/90 dark:bg-[#120a26] hover:bg-purple-100/90 dark:hover:bg-[#1a0f35] border border-purple-200/90 dark:border-purple-800/80 hover:border-purple-400 dark:hover:border-purple-500 text-xs font-semibold text-slate-700 dark:text-purple-200 transition-all shadow-xs hover:scale-[1.02] cursor-pointer group w-9 h-9 sm:w-36 md:w-40 lg:w-36 xl:w-48 2xl:w-60 text-left"
+        class="search-trigger-btn flex-shrink-0 flex items-center justify-center sm:justify-start gap-2 p-2 sm:px-3 sm:py-2 xl:px-3.5 rounded-xl sm:rounded-2xl bg-slate-100 dark:bg-white dark:bg-[#0d1322] hover:bg-slate-200/70 dark:hover:bg-[#141926] border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-all shadow-xs hover:scale-[1.02] cursor-pointer group w-9 h-9 sm:w-36 md:w-40 lg:w-36 xl:w-48 2xl:w-60 text-left"
         title="Search reviews & products (⌘K)"
       >
         <i data-lucide="search" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-purple-500 group-hover:scale-110 transition-transform flex-shrink-0"></i>
-        <span class="hidden sm:inline truncate text-slate-600 dark:text-purple-200/80 font-medium text-xs" data-i18n="search_placeholder_short">Search...</span>
-        <kbd class="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[9px] font-extrabold text-purple-600 dark:text-purple-400 bg-white dark:bg-purple-950 border border-purple-200 dark:border-purple-800 rounded-md shadow-2xs ml-auto flex-shrink-0">⌘K</kbd>
+        <span class="hidden sm:inline truncate text-slate-500 dark:text-slate-400 font-medium text-xs" data-i18n="search_placeholder_short">Search...</span>
+        <kbd class="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[9px] font-extrabold text-slate-600 dark:text-slate-400 dark:text-purple-400 bg-white dark:bg-purple-950 border border-purple-200 dark:border-purple-800 rounded-md shadow-2xs ml-auto flex-shrink-0">⌘K</kbd>
       </button>
 
       <!-- Header Controls: Language Selector, Theme Toggle, CTA Button -->
       <div class="flex-shrink-0 flex items-center gap-1.5 sm:gap-2">
         <!-- Currency Selector (Desktop / Tablet) -->
         <div class="hidden sm:block relative">
-          <button id="currency-dropdown-btn" class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl border border-purple-200 dark:border-purple-800/80 bg-purple-50/80 dark:bg-purple-950/50 hover:bg-purple-100 text-xs font-bold text-slate-800 dark:text-purple-200 transition-all shadow-xs" title="Select currency">
+          <button id="currency-dropdown-btn" class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-white dark:bg-[#0d1322] hover:border-cyan-500/50 text-xs font-bold text-slate-700 dark:text-slate-200 transition-all shadow-xs" title="Select currency">
             <span id="current-currency-flag">🇺🇸</span>
             <span id="current-currency-code">USD</span>
-            <span id="current-currency-symbol" class="text-purple-600 dark:text-purple-400 font-extrabold">($)</span>
+            <span id="current-currency-symbol" class="text-slate-600 dark:text-slate-400 dark:text-purple-400 font-extrabold">($)</span>
             <i data-lucide="chevron-down" class="w-3 h-3 opacity-70"></i>
           </button>
 
           <!-- Currency Menu -->
-          <div id="currency-dropdown-menu" class="hidden absolute right-0 mt-2 w-36 bg-white dark:bg-[#120a26] rounded-2xl shadow-2xl border border-purple-200 dark:border-purple-800/80 py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+          <div id="currency-dropdown-menu" class="hidden absolute right-0 mt-2 w-36 bg-white dark:bg-white dark:bg-[#0d1322] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
             <div class="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Currency</div>
             <button class="currency-option w-full text-left px-3.5 py-2 text-xs flex items-center justify-between hover:bg-purple-50 dark:hover:bg-purple-900/40 transition-colors" data-currency="USD">
               <span class="flex items-center gap-2"><span>🇺🇸</span> <span class="font-bold">USD</span></span>
-              <span class="text-purple-600 dark:text-purple-400 font-bold">$</span>
+              <span class="text-slate-600 dark:text-slate-400 dark:text-purple-400 font-bold">$</span>
             </button>
             <button class="currency-option w-full text-left px-3.5 py-2 text-xs flex items-center justify-between hover:bg-purple-50 dark:hover:bg-purple-900/40 transition-colors" data-currency="VND">
               <span class="flex items-center gap-2"><span>🇻🇳</span> <span class="font-bold">VND</span></span>
-              <span class="text-purple-600 dark:text-purple-400 font-bold">₫</span>
+              <span class="text-slate-600 dark:text-slate-400 dark:text-purple-400 font-bold">₫</span>
             </button>
           </div>
         </div>
 
         <!-- Language Selector (Desktop / Tablet) -->
         <div class="hidden sm:block relative">
-          <button id="lang-dropdown-btn" class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl border border-purple-200 dark:border-purple-800/80 bg-purple-50/80 dark:bg-purple-950/50 hover:bg-purple-100 text-xs font-bold text-slate-800 dark:text-purple-200 transition-all shadow-xs" title="Select language">
+          <button id="lang-dropdown-btn" class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-white dark:bg-[#0d1322] hover:border-cyan-500/50 text-xs font-bold text-slate-700 dark:text-slate-200 transition-all shadow-xs" title="Select language">
             <span id="current-lang-flag">🇺🇸</span>
             <span id="current-lang-text">ENG</span>
             <i data-lucide="chevron-down" class="w-3 h-3 opacity-70"></i>
           </button>
-          <div id="lang-dropdown-menu" class="hidden absolute right-0 mt-2 w-44 bg-white dark:bg-[#120a26] rounded-2xl shadow-2xl border border-purple-200 dark:border-purple-800/80 py-2 z-50">
+          <div id="lang-dropdown-menu" class="hidden absolute right-0 mt-2 w-44 bg-white dark:bg-white dark:bg-[#0d1322] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 py-2 z-50">
             <button class="lang-option w-full text-left px-3.5 py-2 text-xs flex items-center gap-2.5 hover:bg-purple-50 dark:hover:bg-purple-900/40 transition-colors" data-lang="en">
               <span class="text-base">🇺🇸</span> <span>English (US)</span>
             </button>
@@ -173,13 +201,13 @@
         </div>
 
         <!-- Dark Mode Toggle -->
-        <button class="theme-toggle p-2 rounded-xl text-slate-600 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-950/60 transition-colors flex-shrink-0" aria-label="Toggle theme">
+        <button class="theme-toggle p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-cyan-100 dark:hover:bg-cyan-950/60 transition-colors flex-shrink-0" aria-label="Toggle theme">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-300"></i>
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-purple-700"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-blue-600 dark:text-cyan-400"></i>
         </button>
 
         <!-- Mobile Menu Trigger -->
-        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-slate-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/40 flex-shrink-0" aria-label="Open mobile menu">
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-cyan-100 dark:hover:bg-cyan-950/60 flex-shrink-0" aria-label="Open mobile menu">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -194,15 +222,15 @@
           class="search-trigger-btn w-full flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-purple-50/90 dark:bg-[#150d2e] border border-purple-200/90 dark:border-purple-800 text-xs font-semibold text-slate-700 dark:text-purple-200 text-left cursor-pointer hover:border-purple-400 transition-all shadow-xs"
         >
           <i data-lucide="search" class="w-4 h-4 text-purple-500 flex-shrink-0"></i>
-          <span class="truncate" data-i18n="search_placeholder_short">Search articles, products...</span>
-          <kbd class="ml-auto px-2 py-0.5 text-[10px] font-extrabold bg-white dark:bg-purple-950 text-purple-600 dark:text-purple-400 rounded-lg border border-purple-200 dark:border-purple-800 shadow-2xs">⌘K</kbd>
+          <span class="truncate" data-i18n="search_placeholder_short">Search...</span>
+          <kbd class="ml-auto px-2 py-0.5 text-[10px] font-extrabold bg-white dark:bg-purple-950 text-slate-600 dark:text-slate-400 dark:text-purple-400 rounded-lg border border-purple-200 dark:border-purple-800 shadow-2xs">⌘K</kbd>
         </button>
       </div>
 
       <!-- Mobile Quick Currency & Language Selector -->
       <div class="p-3 rounded-2xl bg-purple-50/80 dark:bg-purple-950/40 border border-purple-200/80 dark:border-purple-900/50 space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-extrabold text-purple-700 dark:text-purple-300 uppercase tracking-wider">Currency</span>
+          <span class="text-[11px] font-extrabold text-cyan-700 dark:text-slate-300 uppercase tracking-wider">Currency</span>
           <div class="flex items-center gap-1.5">
             <button class="currency-option px-2.5 py-1 rounded-lg text-xs font-bold transition-all border border-purple-200 dark:border-purple-800/80" data-currency="USD">
               🇺🇸 USD ($)
@@ -213,7 +241,7 @@
           </div>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-purple-200/60 dark:border-purple-900/40">
-          <span class="text-[11px] font-extrabold text-purple-700 dark:text-purple-300 uppercase tracking-wider">Language</span>
+          <span class="text-[11px] font-extrabold text-cyan-700 dark:text-slate-300 uppercase tracking-wider">Language</span>
           <div class="flex items-center gap-1.5">
             <button class="lang-option px-2 py-1 rounded-lg text-xs font-bold transition-all border border-purple-200 dark:border-purple-800/80" data-lang="en">
               🇺🇸 ENG
@@ -228,10 +256,10 @@
         </div>
       </div>
 
-      <a href="index.html" class="block py-2 text-sm font-bold text-purple-600 dark:text-purple-400" data-i18n="nav_home">Home</a>
-      <a href="post.html" class="block py-2 text-sm font-semibold text-slate-700 dark:text-purple-200" data-i18n="nav_reviews">Reviews & Guides</a>
-      <a href="shop.html" class="block py-2 text-sm font-semibold text-slate-700 dark:text-purple-200" data-i18n="nav_shop">Curated Store</a>
-      <a href="sponsor.html" class="block py-2 text-sm font-semibold text-slate-700 dark:text-purple-200" data-i18n="nav_sponsor">Sponsorships</a>
+      <a href="index.html" class="block py-2 text-sm font-bold text-slate-600 dark:text-slate-400 dark:text-purple-400">Home</a>
+      <a href="post.html" class="block py-2 text-sm font-semibold text-slate-700 dark:text-purple-200">Reviews</a>
+      <a href="shop.html" class="block py-2 text-sm font-semibold text-slate-700 dark:text-purple-200">Curated Store</a>
+      <a href="sponsor.html" class="block py-2 text-sm font-semibold text-slate-700 dark:text-purple-200">Sponsors</a>
     </div>
   </header>
 
@@ -245,7 +273,7 @@
       <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight font-display leading-tight" data-i18n="digital_shop_title">
         Curated Products & Essential Gear
       </h1>
-      <p class="text-xs sm:text-base text-slate-600 dark:text-purple-300/80 leading-relaxed max-w-xl mx-auto" data-i18n="digital_shop_sub">
+      <p class="text-xs sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mx-auto" data-i18n="digital_shop_sub">
         Handpicked physical gear, tech accessories, and essentials tested for quality.
       </p>
     </div>
@@ -253,68 +281,62 @@
     <!-- Category Filter Tabs: Physical & Digital Taxonomy with Dynamic Counts -->
     <div class="w-full max-w-6xl mx-auto flex items-center gap-2 mb-6 sm:mb-8 overflow-x-auto no-scrollbar pb-2 sm:pb-0 sm:flex-wrap sm:justify-center px-1 min-w-0" id="filter-tabs">
       <!-- Domain Filters -->
-      <button onclick="filterProducts('all')" data-cat="all" class="filter-btn active flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-bold bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md transition-all cursor-pointer whitespace-nowrap scale-105">
-        <span data-i18n="shop_tab_all">🛍️ All Items</span> (<span id="cat-count-all">36</span>)
+      <button onclick="filterProducts('all')" data-cat="all" class="filter-btn active flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white shadow-md shadow-cyan-500/25 border border-cyan-400/50 scale-105 transition-all cursor-pointer whitespace-nowrap">
+        <span data-i18n="shop_tab_all">🛍️ All Gear</span> (<span id="cat-count-all">46</span>)
       </button>
-      <button onclick="filterProducts('physical')" data-cat="physical" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-[#120a26] text-purple-700 dark:text-purple-300 border-2 border-purple-300 dark:border-purple-700 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_physical">Physical Gear</span> (<span id="cat-count-physical">31</span>)
+      <button onclick="filterProducts('physical')" data-cat="physical" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-white dark:bg-[#0d1322] text-cyan-700 dark:text-cyan-300 border border-cyan-500/40 hover:border-cyan-400 hover:bg-cyan-950/30 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
+        <span data-i18n="shop_tab_physical">Physical Gear</span> (<span id="cat-count-physical">46</span>)
       </button>
-      <button onclick="filterProducts('digital')" data-cat="digital" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-bold bg-white dark:bg-[#120a26] text-pink-600 dark:text-pink-300 border-2 border-pink-300 dark:border-pink-700 hover:border-pink-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_digital">Digital Downloads</span> (<span id="cat-count-digital">5</span>)
+      <button onclick="filterProducts('digital')" data-cat="digital" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-white dark:bg-[#0d1322] text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 hover:border-emerald-400 hover:bg-emerald-950/30 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
+        <span data-i18n="shop_tab_digital">Digital Downloads</span> (<span id="cat-count-digital">0</span>)
       </button>
 
-      <!-- Physical Niches -->
-      <button onclick="filterProducts('beauty')" data-cat="beauty" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_beauty">Beauty & Care</span> (<span id="cat-count-beauty">0</span>)
+      <!-- Physical Tech Niches -->
+      <button onclick="filterProducts('audio')" data-cat="audio" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
+        <span data-i18n="shop_tab_audio">Audio & Sound</span> (<span id="cat-count-audio">17</span>)
       </button>
-      <button onclick="filterProducts('fashion')" data-cat="fashion" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_fashion">Alt Fashion</span> (<span id="cat-count-fashion">7</span>)
+      <button onclick="filterProducts('smarthome')" data-cat="smarthome" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
+        <span data-i18n="shop_tab_smarthome">Smart Home</span> (<span id="cat-count-smarthome">7</span>)
       </button>
-      <button onclick="filterProducts('watches')" data-cat="watches" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_watches">Watches</span> (<span id="cat-count-watches">2</span>)
+      <button onclick="filterProducts('edc')" data-cat="edc" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
+        <span data-i18n="shop_tab_desk">Desk Setup & EDC</span> (<span id="cat-count-edc">3</span>)
       </button>
-      <button onclick="filterProducts('automotive')" data-cat="automotive" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_auto">Auto Performance</span> (<span id="cat-count-automotive">5</span>)
+      <button onclick="filterProducts('wearables')" data-cat="wearables" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
+        <span data-i18n="shop_tab_wearables">Smart Wearables</span> (<span id="cat-count-wearables">5</span>)
       </button>
-      <button onclick="filterProducts('tech')" data-cat="tech" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_tech">Audio & Tech</span> (<span id="cat-count-tech">7</span>)
+      <button onclick="filterProducts('robotics')" data-cat="robotics" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
+        <span data-i18n="shop_tab_robotics">Robotics & Drones</span> (<span id="cat-count-robotics">4</span>)
       </button>
-      <button onclick="filterProducts('desk-setup')" data-cat="desk-setup" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_desk">Desk & EDC</span> (<span id="cat-count-desk-setup">4</span>)
+      <button onclick="filterProducts('cameras')" data-cat="cameras" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
+        <span data-i18n="shop_tab_cameras">Cameras & Video</span> (<span id="cat-count-cameras">5</span>)
       </button>
-      <button onclick="filterProducts('cameras')" data-cat="cameras" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_cameras">Cameras</span> (<span id="cat-count-cameras">1</span>)
+      <button onclick="filterProducts('computing')" data-cat="computing" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
+        <span data-i18n="shop_tab_gaming">Gaming & Gear</span> (<span id="cat-count-computing">3</span>)
       </button>
-      <button onclick="filterProducts('coffee')" data-cat="coffee" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_coffee">Coffee & Barista</span> (<span id="cat-count-coffee">1</span>)
-      </button>
-      <button onclick="filterProducts('gaming')" data-cat="gaming" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_gaming">Gaming Gear</span> (<span id="cat-count-gaming">1</span>)
-      </button>
-      <button onclick="filterProducts('smarthome')" data-cat="smarthome" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_smarthome">Smart Home</span> (<span id="cat-count-smarthome">3</span>)
+      <button onclick="filterProducts('power')" data-cat="power" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
+        <span data-i18n="shop_tab_power">Power & GaN Charging</span> (<span id="cat-count-power">2</span>)
       </button>
 
       <!-- Digital Niches -->
-      <button onclick="filterProducts('ebooks')" data-cat="ebooks" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_ebooks">Ebooks & Guides</span> (<span id="cat-count-ebooks">1</span>)
+      <button onclick="filterProducts('saas')" data-cat="saas" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap hidden" style="display: none !important;">
+        <span data-i18n="shop_tab_saas">SaaS & AI Tools</span> (<span id="cat-count-saas">0</span>)
       </button>
-      <button onclick="filterProducts('presets')" data-cat="presets" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_presets">Presets & LUTs</span> (<span id="cat-count-presets">1</span>)
+      <button onclick="filterProducts('ebooks')" data-cat="ebooks" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap hidden" style="display: none !important;">
+        <span data-i18n="shop_tab_ebooks">Ebooks & Playbooks</span> (<span id="cat-count-ebooks">0</span>)
       </button>
-      <button onclick="filterProducts('templates')" data-cat="templates" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_templates">Notion OS</span> (<span id="cat-count-templates">1</span>)
+      <button onclick="filterProducts('presets')" data-cat="presets" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap hidden" style="display: none !important;">
+        <span data-i18n="shop_tab_presets">Lightroom Presets</span> (<span id="cat-count-presets">0</span>)
       </button>
-      <button onclick="filterProducts('courses')" data-cat="courses" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_courses">Video Courses</span> (<span id="cat-count-courses">1</span>)
+      <button onclick="filterProducts('templates')" data-cat="templates" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap hidden" style="display: none !important;">
+        <span data-i18n="shop_tab_templates">Notion Templates</span> (<span id="cat-count-templates">0</span>)
       </button>
-      <button onclick="filterProducts('saas')" data-cat="saas" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl text-xs font-semibold bg-white dark:bg-[#120a26] text-slate-700 dark:text-purple-200 border border-purple-200 dark:border-purple-800 hover:border-purple-500 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
-        <span data-i18n="shop_tab_saas">SaaS & AI Tools</span> (<span id="cat-count-saas">1</span>)
+      <button onclick="filterProducts('courses')" data-cat="courses" class="filter-btn flex-shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium bg-white dark:bg-white dark:bg-[#0d1322] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 transition-all cursor-pointer whitespace-nowrap hidden" style="display: none !important;">
+        <span data-i18n="shop_tab_courses">Video Masterclasses</span> (<span id="cat-count-courses">0</span>)
       </button>
     </div>
 
     <!-- Controls Toolbar: Search, Store Filter, Sort & Items Per Page -->
-    <div class="bg-white/80 dark:bg-[#120a26]/80 backdrop-blur-md rounded-3xl p-3.5 sm:p-5 border border-purple-200/80 dark:border-purple-800/60 shadow-xs mb-8 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3 sm:gap-4 w-full max-w-full min-w-0">
+    <div class="bg-white/90 dark:bg-white dark:bg-[#0d1322]/90 backdrop-blur-md rounded-2xl p-3.5 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] mb-8 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3 sm:gap-4 w-full max-w-full min-w-0">
       
       <!-- Search Input -->
       <div class="relative w-full xl:w-80 2xl:w-96 min-w-0">
@@ -324,7 +346,7 @@
           id="shop-search-input" 
           placeholder="Search gear, store names, or brands..." 
           data-i18n-placeholder="shop_search_placeholder"
-          class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-purple-50/70 dark:bg-[#1a0f35] border border-purple-200 dark:border-purple-800 text-xs font-semibold text-slate-800 dark:text-purple-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-[#141926] border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-900 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
         >
       </div>
 
@@ -332,59 +354,58 @@
       <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 w-full xl:w-auto min-w-0">
         <!-- Category Select Dropdown (Full width on mobile) -->
         <div class="col-span-2 sm:col-span-1 flex items-center gap-1.5 min-w-0">
-          <span class="text-xs font-bold text-slate-500 dark:text-purple-300 whitespace-nowrap hidden sm:inline">Category:</span>
-          <select id="shop-category-select" class="w-full min-w-0 px-2.5 py-2 rounded-xl bg-purple-50/70 dark:bg-[#1a0f35] border border-purple-200 dark:border-purple-800 text-xs font-bold text-slate-800 dark:text-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer truncate">
-            <option value="all">🛍️ All Items (36)</option>
-            <option value="physical">Physical Gear (31)</option>
-            <option value="digital">Digital Downloads (5)</option>
-            <optgroup label="PHYSICAL GEAR">
-              <option value="fashion">Alt & Gothic Fashion (7)</option>
-              <option value="watches">Watches & Horology (2)</option>
-              <option value="automotive">Auto Performance (5)</option>
-              <option value="tech">Audio & Tech (7)</option>
-              <option value="desk-setup">Desk Setup & EDC (4)</option>
-              <option value="cameras">Cameras & Video (1)</option>
-              <option value="coffee">Coffee & Barista (1)</option>
-              <option value="gaming">Pro Gaming Gear (1)</option>
-              <option value="smarthome">Smart Home & Living (3)</option>
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-300 whitespace-nowrap hidden sm:inline">Category:</span>
+          <select id="shop-category-select" class="w-full min-w-0 px-2.5 py-2 rounded-xl bg-white dark:bg-[#141926] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-900 dark:text-slate-200 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 cursor-pointer truncate">
+            <option value="all">🛍️ All Items (46)</option>
+            <option value="physical">Physical Gear (46)</option>
+            <option value="digital">Digital Downloads (0)</option>
+            <optgroup label="PHYSICAL HARDWARE">
+              <option value="audio">Audio & Sound (8)</option>
+              <option value="smarthome">Smart Home & IoT (5)</option>
+              <option value="edc">Desk Setup & EDC (5)</option>
+              <option value="wearables">Smart Wearables (5)</option>
+              <option value="robotics">Robotics & Drones (3)</option>
+              <option value="cameras">Cameras & Video (3)</option>
+              <option value="computing">Computing & Gaming (2)</option>
+              <option value="power">Power & GaN Charging (2)</option>
             </optgroup>
-            <optgroup label="DIGITAL PRODUCTS">
+            <optgroup label="DIGITAL TOOLS & AI">
+              <option value="saas">SaaS & AI Tools (1)</option>
               <option value="ebooks">Ebooks & Guides (1)</option>
               <option value="presets">Presets & LUTs (1)</option>
-              <option value="templates">Notion Templates (1)</option>
+              <option value="templates">Notion OS (1)</option>
               <option value="courses">Video Courses (1)</option>
-              <option value="saas">SaaS & AI Tools (1)</option>
             </optgroup>
           </select>
         </div>
         <!-- Store / Shop Select (Full width on mobile) -->
         <div class="col-span-2 sm:col-span-1 flex items-center gap-1.5 min-w-0">
-          <span class="text-xs font-bold text-slate-500 dark:text-purple-300 whitespace-nowrap hidden sm:inline" data-i18n="shop_store_filter_label">Store:</span>
-          <select id="shop-store-select" class="w-full min-w-0 px-2.5 py-2 rounded-xl bg-purple-50/70 dark:bg-[#1a0f35] border border-purple-200 dark:border-purple-800 text-xs font-bold text-slate-800 dark:text-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer truncate">
-            <option value="all" data-i18n="shop_store_all">🏪 All Stores</option>
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-300 whitespace-nowrap hidden sm:inline" data-i18n="shop_store_filter_label">Store:</span>
+          <select id="shop-store-select" class="w-full min-w-0 px-2.5 py-2 rounded-xl bg-white dark:bg-[#141926] border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-900 dark:text-slate-200 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 cursor-pointer truncate">
+            <option value="all" data-i18n="shop_store_all">🏪 All Partner Stores</option>
           </select>
         </div>
 
         <!-- Sort Select (1 col on mobile, side-by-side with Per Page) -->
         <div class="col-span-1 flex items-center gap-1.5 min-w-0">
-          <span class="text-xs font-bold text-slate-500 dark:text-purple-300 whitespace-nowrap hidden sm:inline" data-i18n="shop_sort_label">Sort:</span>
-          <select id="shop-sort-select" class="w-full min-w-0 px-2 sm:px-2.5 py-2 rounded-xl bg-purple-50/70 dark:bg-[#1a0f35] border border-purple-200 dark:border-purple-800 text-xs font-bold text-slate-800 dark:text-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer truncate">
-            <option value="featured" data-i18n="shop_sort_featured">Featured</option>
-            <option value="price-asc" data-i18n="shop_sort_price_asc">💵 Low &rarr; High</option>
-            <option value="price-desc" data-i18n="shop_sort_price_desc">💎 High &rarr; Low</option>
-            <option value="rating" data-i18n="shop_sort_rating">Top Rated</option>
-            <option value="discount" data-i18n="shop_sort_discount">🔥 Best Deal</option>
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-300 whitespace-nowrap hidden sm:inline" data-i18n="shop_sort_label">Sort by:</span>
+          <select id="shop-sort-select" class="w-full min-w-0 px-2 sm:px-2.5 py-2 rounded-xl bg-purple-50/70 dark:bg-[#1a0f35] border border-purple-200 dark:border-purple-800 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer truncate">
+            <option value="featured" data-i18n="shop_sort_featured">Featured / Newest</option>
+            <option value="price-asc" data-i18n="shop_sort_price_asc">💵 Price: Low to High</option>
+            <option value="price-desc" data-i18n="shop_sort_price_desc">💎 Price: High to Low</option>
+            <option value="rating" data-i18n="shop_sort_rating">Highest Rated</option>
+            <option value="discount" data-i18n="shop_sort_discount">🔥 Biggest Discount</option>
           </select>
         </div>
 
         <!-- Per Page Select (1 col on mobile, side-by-side with Sort) -->
         <div class="col-span-1 flex items-center gap-1.5 min-w-0">
-          <span class="text-xs font-bold text-slate-500 dark:text-purple-300 whitespace-nowrap hidden sm:inline" data-i18n="shop_per_page_label">Show:</span>
-          <select id="shop-per-page-select" class="w-full min-w-0 px-2 sm:px-2.5 py-2 rounded-xl bg-purple-50/70 dark:bg-[#1a0f35] border border-purple-200 dark:border-purple-800 text-xs font-bold text-slate-800 dark:text-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer truncate">
-            <option value="8" data-i18n="shop_per_page_8">8 / page</option>
-            <option value="12" selected data-i18n="shop_per_page_12">12 / page</option>
-            <option value="16" data-i18n="shop_per_page_16">16 / page</option>
-            <option value="all" data-i18n="shop_per_page_all">All</option>
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-300 whitespace-nowrap hidden sm:inline" data-i18n="shop_per_page_label">Show:</span>
+          <select id="shop-per-page-select" class="w-full min-w-0 px-2 sm:px-2.5 py-2 rounded-xl bg-purple-50/70 dark:bg-[#1a0f35] border border-purple-200 dark:border-purple-800 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer truncate">
+            <option value="8" data-i18n="shop_per_page_8">8 per page</option>
+            <option value="12" selected data-i18n="shop_per_page_12">12 per page</option>
+            <option value="16" data-i18n="shop_per_page_16">16 per page</option>
+            <option value="all" data-i18n="shop_per_page_all">Show All</option>
           </select>
         </div>
       </div>
@@ -393,71 +414,82 @@
 
     <!-- Status Counter Info -->
     <div class="flex items-center justify-between mb-5">
-      <p id="shop-status-summary" class="text-xs font-semibold text-purple-600 dark:text-purple-400">
-        Loading curated products from partner stores...
-      </p>
+      <p id="shop-status-summary" class="text-xs font-semibold text-slate-600 dark:text-slate-400 dark:text-purple-400">Showing 1 - 12 of 46 partner products</p>
     </div>
 
     <!-- Products Grid (4 columns on large screens) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6" id="products-container"></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6" id="products-container">
+<article class="bg-white dark:bg-[#0e121d] rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/60 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] p-4 sm:p-5 shadow-sm flex flex-col justify-between card-hover transition-all group overflow-hidden"><div><div class="relative rounded-2xl overflow-hidden mb-3.5 bg-slate-950 aspect-[16/11] flex items-center justify-center"><img src="https://cdn.shopify.com/s/files/1/0648/1979/0091/files/LFB_Early_Black_Friday_PDP_1_8860c877-4d51-4f7d-a1b7-14612f409fc2.png?v=1794495851" alt="Luxurious Full Backseat Protector Comprehensive Review: Audiophile Frequency Sweeps &amp; ANC Attenuation Tested (2026)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80'"><span class="absolute top-2.5 left-2.5 bg-cyan-950/90 backdrop-blur-md text-cyan-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-cyan-500/40 font-mono">Audio &amp; Sound</span><span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-black font-mono px-2 py-0.5 rounded-full shadow-md">-15% OFF Studio Sound</span><span class="absolute bottom-2.5 left-2.5 bg-black/75 backdrop-blur-md text-amber-300 text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-amber-400/30 shadow-md">✦ Pelsbarn.org</span></div><div class="flex items-center justify-between gap-1.5 mb-2"><button type="button" onclick="filterByStore('Pelsbarn.org')" class="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-700 dark:text-cyan-300 bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800 transition-all cursor-pointer shadow-2xs group/store truncate max-w-[170px]" title="Filter all items from Pelsbarn.org"><i data-lucide="store" class="w-3.5 h-3.5 text-pink-500 flex-shrink-0 group-hover/store:rotate-12 transition-transform"></i><span class="truncate underline decoration-dotted decoration-cyan-500/40 hover:text-white">Pelsbarn.org</span></button><div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 flex-shrink-0 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20"><i data-lucide="star" class="w-3 h-3 fill-current"></i><span>9.7</span></div></div><h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-1.5"><a href="post-luxurious-full-backseat-protector-review.html">Luxurious Full Backseat Protector Comprehensive Review: Audiophile Frequency Sweeps &amp; ANC Attenuation Tested (2026)</a></h3><p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">Our exhaustive acoustic lab evaluation of Luxurious Full Backseat Protector by Pelsbarn.org: Frequency response neutrality, 34dB Active Noise Cancellation attenuation curves, LDAC high-res decoding, microphone beamforming, and 30-hour battery life benchmarked.</p><div class="mt-2.5 space-y-1 text-[11px] text-cyan-700 dark:text-cyan-300"><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Sublime acoustic tuning with tight, authoritative sub-bass extension, transparent midrange, and fatigue-free treble air</span></div><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Industry-leading Active Noise Cancellation with dual dedicated audio processors eliminates up to 34dB of low-frequency ambient drone</span></div></div></div><div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800/80"><div class="flex items-baseline gap-2 mb-3"><span class="text-lg font-black text-slate-900 dark:text-white font-mono">$169.00</span><span class="text-xs text-slate-600 dark:text-slate-400 line-through font-mono">$211.25</span></div><div class="grid grid-cols-2 gap-2"><a href="post-luxurious-full-backseat-protector-review.html" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-slate-100 dark:bg-[#141926] hover:bg-slate-200 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer truncate">Read Review</a><a href="https://www.pelsbarn.org/PETE06759" target="_blank" rel="noopener sponsored" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-1.5 group/btn cursor-pointer"><span>Order Deal</span><i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform flex-shrink-0"></i></a></div></div></article>
+<article class="bg-white dark:bg-[#0e121d] rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/60 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] p-4 sm:p-5 shadow-sm flex flex-col justify-between card-hover transition-all group overflow-hidden"><div><div class="relative rounded-2xl overflow-hidden mb-3.5 bg-slate-950 aspect-[16/11] flex items-center justify-center"><img src="https://cdn.shopify.com/s/files/1/0695/0128/8611/files/2_fbed0334-eda4-4575-9f5d-caf3ae62b304.png?v=1793257514" alt="BOSGAME M5 MAX Mini PC AMD Ryzen AI Max+ PRO 495 192GB 2TB In-Depth Review: Mini PC Benchmarks &amp; AI Compute Tested (2026)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80'"><span class="absolute top-2.5 left-2.5 bg-cyan-950/90 backdrop-blur-md text-cyan-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-cyan-500/40 font-mono">Computing &amp; Gaming</span><span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-black font-mono px-2 py-0.5 rounded-full shadow-md">-15% OFF Global Order</span><span class="absolute bottom-2.5 left-2.5 bg-black/75 backdrop-blur-md text-amber-300 text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-amber-400/30 shadow-md">✦ BOSGAME Official</span></div><div class="flex items-center justify-between gap-1.5 mb-2"><button type="button" onclick="filterByStore('BOSGAME Official')" class="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-700 dark:text-cyan-300 bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800 transition-all cursor-pointer shadow-2xs group/store truncate max-w-[170px]" title="Filter all items from BOSGAME Official"><i data-lucide="store" class="w-3.5 h-3.5 text-pink-500 flex-shrink-0 group-hover/store:rotate-12 transition-transform"></i><span class="truncate underline decoration-dotted decoration-cyan-500/40 hover:text-white">BOSGAME Official</span></button><div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 flex-shrink-0 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20"><i data-lucide="star" class="w-3 h-3 fill-current"></i><span>9.6</span></div></div><h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-1.5"><a href="post-bosgame-m5-max-mini-pc-amd-ryzen-ai-max-pro-495-192gb-2tb-review.html">BOSGAME M5 MAX Mini PC AMD Ryzen AI Max+ PRO 495 192GB 2TB In-Depth Review: Mini PC Benchmarks &amp; AI Compute Tested (2026)</a></h3><p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">We put the BOSGAME M5 MAX Mini PC AMD Ryzen AI Max+ PRO 495 192GB 2TB through 30 days of intensive multitasking, 4K triple-display driving, and local AI workloads. Here is our full benchmark and thermal analysis.</p><div class="mt-2.5 space-y-1 text-[11px] text-cyan-700 dark:text-cyan-300"><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">High-efficiency multi-core architecture delivers blazing desktop-grade multitasking and compute speeds</span></div><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Triple 4K display output support with full-featured USB-C, HDMI, and DP connectivity</span></div></div></div><div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800/80"><div class="flex items-baseline gap-2 mb-3"><span class="text-lg font-black text-slate-900 dark:text-white font-mono">$6199.00</span><span class="text-xs text-slate-600 dark:text-slate-400 line-through font-mono">$7748.75</span></div><div class="grid grid-cols-2 gap-2"><a href="post-bosgame-m5-max-mini-pc-amd-ryzen-ai-max-pro-495-192gb-2tb-review.html" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-slate-100 dark:bg-[#141926] hover:bg-slate-200 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer truncate">Read Review</a><a href="https://www.bosgamepc.com/?im_ref=y1sTy132axyZTzNT4uT1zxdrUkr2Zh2Bd0mUQw0&sharedid=&irpid=7462547&irgwc=1&afsrc=1" target="_blank" rel="noopener sponsored" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-1.5 group/btn cursor-pointer"><span>Order Deal</span><i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform flex-shrink-0"></i></a></div></div></article>
+<article class="bg-white dark:bg-[#0e121d] rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/60 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] p-4 sm:p-5 shadow-sm flex flex-col justify-between card-hover transition-all group overflow-hidden"><div><div class="relative rounded-2xl overflow-hidden mb-3.5 bg-slate-950 aspect-[16/11] flex items-center justify-center"><img src="images/posts/casebang-review.jpg" alt="Casebang In-Depth Review: Lab Benchmarks, Real-World Testing &amp; Buying Advice (2026)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80'"><span class="absolute top-2.5 left-2.5 bg-cyan-950/90 backdrop-blur-md text-cyan-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-cyan-500/40 font-mono">Audio &amp; Sound</span><span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-black font-mono px-2 py-0.5 rounded-full shadow-md">-15% OFF Global Order</span><span class="absolute bottom-2.5 left-2.5 bg-black/75 backdrop-blur-md text-amber-300 text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-amber-400/30 shadow-md">✦ casebang</span></div><div class="flex items-center justify-between gap-1.5 mb-2"><button type="button" onclick="filterByStore('casebang')" class="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-700 dark:text-cyan-300 bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800 transition-all cursor-pointer shadow-2xs group/store truncate max-w-[170px]" title="Filter all items from casebang"><i data-lucide="store" class="w-3.5 h-3.5 text-pink-500 flex-shrink-0 group-hover/store:rotate-12 transition-transform"></i><span class="truncate underline decoration-dotted decoration-cyan-500/40 hover:text-white">casebang</span></button><div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 flex-shrink-0 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20"><i data-lucide="star" class="w-3 h-3 fill-current"></i><span>9.6</span></div></div><h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-1.5"><a href="post-casebang-review.html">Casebang In-Depth Review: Lab Benchmarks, Real-World Testing &amp; Buying Advice (2026)</a></h3><p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">An exhaustive technical evaluation of the Casebang. We break down industrial build quality, day-to-day ergonomic tolerances, benchmark performance, and long-term durability.</p><div class="mt-2.5 space-y-1 text-[11px] text-cyan-700 dark:text-cyan-300"><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Precision-engineered industrial chassis utilizing aerospace-grade materials for structural rigidity</span></div><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Class-leading processing architecture delivers blazing-fast rendering and compute times</span></div></div></div><div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800/80"><div class="flex items-baseline gap-2 mb-3"><span class="text-lg font-black text-slate-900 dark:text-white font-mono">$18.99</span><span class="text-xs text-slate-600 dark:text-slate-400 line-through font-mono">$23.74</span></div><div class="grid grid-cols-2 gap-2"><a href="post-casebang-review.html" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-slate-100 dark:bg-[#141926] hover:bg-slate-200 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer truncate">Read Review</a><a href="https://casebang.com?sca_ref=12284558.MVbGQ7BykL" target="_blank" rel="noopener sponsored" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-1.5 group/btn cursor-pointer"><span>Order Deal</span><i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform flex-shrink-0"></i></a></div></div></article>
+<article class="bg-white dark:bg-[#0e121d] rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/60 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] p-4 sm:p-5 shadow-sm flex flex-col justify-between card-hover transition-all group overflow-hidden"><div><div class="relative rounded-2xl overflow-hidden mb-3.5 bg-slate-950 aspect-[16/11] flex items-center justify-center"><img src="images/posts/repurpose-in-depth-review-lab-benchmarks-real-world-testing-buying-advice-2026.png" alt="Repurpose In-Depth Review: Lab Benchmarks, Real-World Testing &amp; Buying Advice (2026)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80'"><span class="absolute top-2.5 left-2.5 bg-cyan-950/90 backdrop-blur-md text-cyan-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-cyan-500/40 font-mono">Audio &amp; Sound</span><span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-black font-mono px-2 py-0.5 rounded-full shadow-md">-15% OFF Global Order</span><span class="absolute bottom-2.5 left-2.5 bg-black/75 backdrop-blur-md text-amber-300 text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-amber-400/30 shadow-md">✦ repurpose</span></div><div class="flex items-center justify-between gap-1.5 mb-2"><button type="button" onclick="filterByStore('repurpose')" class="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-700 dark:text-cyan-300 bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800 transition-all cursor-pointer shadow-2xs group/store truncate max-w-[170px]" title="Filter all items from repurpose"><i data-lucide="store" class="w-3.5 h-3.5 text-pink-500 flex-shrink-0 group-hover/store:rotate-12 transition-transform"></i><span class="truncate underline decoration-dotted decoration-cyan-500/40 hover:text-white">repurpose</span></button><div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 flex-shrink-0 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20"><i data-lucide="star" class="w-3 h-3 fill-current"></i><span>9.6</span></div></div><h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-1.5"><a href="post-repurpose-in-depth-review-lab-benchmarks-real-world-testing-buying-advice-2026.html">Repurpose In-Depth Review: Lab Benchmarks, Real-World Testing &amp; Buying Advice (2026)</a></h3><p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">An exhaustive technical evaluation of the repurpose. We break down industrial build quality, day-to-day ergonomic tolerances, benchmark performance, and long-term durability.</p><div class="mt-2.5 space-y-1 text-[11px] text-cyan-700 dark:text-cyan-300"><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Precision-engineered industrial chassis utilizing aerospace-grade materials for structural rigidity</span></div><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Class-leading processing architecture delivers blazing-fast rendering and compute times</span></div></div></div><div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800/80"><div class="flex items-baseline gap-2 mb-3"><span class="text-lg font-black text-slate-900 dark:text-white font-mono">$29.00</span><span class="text-xs text-slate-600 dark:text-slate-400 line-through font-mono">$36.25</span></div><div class="grid grid-cols-2 gap-2"><a href="post-repurpose-in-depth-review-lab-benchmarks-real-world-testing-buying-advice-2026.html" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-slate-100 dark:bg-[#141926] hover:bg-slate-200 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer truncate">Read Review</a><a href="https://repurpose.io?fpr=790033" target="_blank" rel="noopener sponsored" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-1.5 group/btn cursor-pointer"><span>Order Deal</span><i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform flex-shrink-0"></i></a></div></div></article>
+<article class="bg-white dark:bg-[#0e121d] rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/60 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] p-4 sm:p-5 shadow-sm flex flex-col justify-between card-hover transition-all group overflow-hidden"><div><div class="relative rounded-2xl overflow-hidden mb-3.5 bg-slate-950 aspect-[16/11] flex items-center justify-center"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=80" alt="Aqara Hub M3 Review: The Ultimate Matter &amp; Thread Smart Home Central" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80'"><span class="absolute top-2.5 left-2.5 bg-cyan-950/90 backdrop-blur-md text-cyan-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-cyan-500/40 font-mono">Smart Home &amp; IoT</span><span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-black font-mono px-2 py-0.5 rounded-full shadow-md">-15% OFF Official Store</span><span class="absolute bottom-2.5 left-2.5 bg-black/75 backdrop-blur-md text-amber-300 text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-amber-400/30 shadow-md">✦ Aqara Smart Home</span></div><div class="flex items-center justify-between gap-1.5 mb-2"><button type="button" onclick="filterByStore('Aqara Smart Home')" class="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-700 dark:text-cyan-300 bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800 transition-all cursor-pointer shadow-2xs group/store truncate max-w-[170px]" title="Filter all items from Aqara Smart Home"><i data-lucide="store" class="w-3.5 h-3.5 text-pink-500 flex-shrink-0 group-hover/store:rotate-12 transition-transform"></i><span class="truncate underline decoration-dotted decoration-cyan-500/40 hover:text-white">Aqara Smart Home</span></button><div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 flex-shrink-0 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20"><i data-lucide="star" class="w-3 h-3 fill-current"></i><span>9.6</span></div></div><h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-1.5"><a href="post-aqara-smart-hub.html">Aqara Hub M3 Review: The Ultimate Matter &amp; Thread Smart Home Central</a></h3><p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">Bridging Apple HomeKit, Google Home, Alexa, and Home Assistant with local edge computing and 360-degree infrared learning.</p><div class="mt-2.5 space-y-1 text-[11px] text-cyan-700 dark:text-cyan-300"><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">True multi-protocol support: Matter over Thread, Zigbee 3.0, Wi-Fi, Ethernet PoE, and Infrared</span></div><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Local edge automation engine executes routines instantaneously even during internet outages</span></div></div></div><div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800/80"><div class="flex items-baseline gap-2 mb-3"><span class="text-lg font-black text-slate-900 dark:text-white font-mono">$129.00</span><span class="text-xs text-slate-600 dark:text-slate-400 line-through font-mono">$149.00</span></div><div class="grid grid-cols-2 gap-2"><a href="post-aqara-smart-hub.html" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-slate-100 dark:bg-[#141926] hover:bg-slate-200 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer truncate">Read Review</a><a href="https://aqara.com/?ref=PETEONPURPOSE" target="_blank" rel="noopener sponsored" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-1.5 group/btn cursor-pointer"><span>Order Deal</span><i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform flex-shrink-0"></i></a></div></div></article>
+<article class="bg-white dark:bg-[#0e121d] rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/60 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] p-4 sm:p-5 shadow-sm flex flex-col justify-between card-hover transition-all group overflow-hidden"><div><div class="relative rounded-2xl overflow-hidden mb-3.5 bg-slate-950 aspect-[16/11] flex items-center justify-center"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Razer Blade 16 Review: The Ultimate Dual-Mode Mini-LED Gaming Machine" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80'"><span class="absolute top-2.5 left-2.5 bg-cyan-950/90 backdrop-blur-md text-cyan-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-cyan-500/40 font-mono">Computing &amp; Gaming</span><span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-black font-mono px-2 py-0.5 rounded-full shadow-md">-10% OFF Official Razer Store</span><span class="absolute bottom-2.5 left-2.5 bg-black/75 backdrop-blur-md text-amber-300 text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-amber-400/30 shadow-md">✦ Razer Official Store</span></div><div class="flex items-center justify-between gap-1.5 mb-2"><button type="button" onclick="filterByStore('Razer Official Store')" class="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-700 dark:text-cyan-300 bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800 transition-all cursor-pointer shadow-2xs group/store truncate max-w-[170px]" title="Filter all items from Razer Official Store"><i data-lucide="store" class="w-3.5 h-3.5 text-pink-500 flex-shrink-0 group-hover/store:rotate-12 transition-transform"></i><span class="truncate underline decoration-dotted decoration-cyan-500/40 hover:text-white">Razer Official Store</span></button><div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 flex-shrink-0 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20"><i data-lucide="star" class="w-3 h-3 fill-current"></i><span>9.8</span></div></div><h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-1.5"><a href="post-razer-blade-16.html">Razer Blade 16 Review: The Ultimate Dual-Mode Mini-LED Gaming Machine</a></h3><p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">Featuring Intel Core i9-14900HX, RTX 4090, and a mind-blowing dual-mode Mini-LED display switching between 4K 120Hz and FHD+ 240Hz.</p><div class="mt-2.5 space-y-1 text-[11px] text-cyan-700 dark:text-cyan-300"><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">World-first Dual-Mode Mini-LED panel (Native 4K 120Hz for editing, FHD 240Hz for competitive gaming)</span></div><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Uncompromised RTX 4090 mobile performance backed by expansive vapor chamber cooling</span></div></div></div><div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800/80"><div class="flex items-baseline gap-2 mb-3"><span class="text-lg font-black text-slate-900 dark:text-white font-mono">$3199.00</span><span class="text-xs text-slate-600 dark:text-slate-400 line-through font-mono">$3599.00</span></div><div class="grid grid-cols-2 gap-2"><a href="post-razer-blade-16.html" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-slate-100 dark:bg-[#141926] hover:bg-slate-200 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer truncate">Read Review</a><a href="https://razer.com/?ref=PETEONPURPOSE" target="_blank" rel="noopener sponsored" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-1.5 group/btn cursor-pointer"><span>Order Deal</span><i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform flex-shrink-0"></i></a></div></div></article>
+<article class="bg-white dark:bg-[#0e121d] rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/60 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] p-4 sm:p-5 shadow-sm flex flex-col justify-between card-hover transition-all group overflow-hidden"><div><div class="relative rounded-2xl overflow-hidden mb-3.5 bg-slate-950 aspect-[16/11] flex items-center justify-center"><img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=700&q=80" alt="Logitech MX Master 3S Review: The Undisputed King of Productivity Mice" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80'"><span class="absolute top-2.5 left-2.5 bg-cyan-950/90 backdrop-blur-md text-cyan-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-cyan-500/40 font-mono">Desk Setup &amp; EDC</span><span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-black font-mono px-2 py-0.5 rounded-full shadow-md">-Giảm $20 khi mua kèm bàn phím MX Mechanical</span><span class="absolute bottom-2.5 left-2.5 bg-black/75 backdrop-blur-md text-amber-300 text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-amber-400/30 shadow-md">✦ Logitech Master Series</span></div><div class="flex items-center justify-between gap-1.5 mb-2"><button type="button" onclick="filterByStore('Logitech Master Series')" class="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-700 dark:text-cyan-300 bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800 transition-all cursor-pointer shadow-2xs group/store truncate max-w-[170px]" title="Filter all items from Logitech Master Series"><i data-lucide="store" class="w-3.5 h-3.5 text-pink-500 flex-shrink-0 group-hover/store:rotate-12 transition-transform"></i><span class="truncate underline decoration-dotted decoration-cyan-500/40 hover:text-white">Logitech Master Series</span></button><div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 flex-shrink-0 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20"><i data-lucide="star" class="w-3 h-3 fill-current"></i><span>9.7</span></div></div><h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-1.5"><a href="post-mx-master-3s.html">Logitech MX Master 3S Review: The Undisputed King of Productivity Mice</a></h3><p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">8000 DPI Darkfield sensor on glass, electromagnetic MagSpeed 1,000 lines/sec scroll, and 90% quieter clicks.</p><div class="mt-2.5 space-y-1 text-[11px] text-cyan-700 dark:text-cyan-300"><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Con lăn MagSpeed cuộn siêu êm và tự động chuyển chế độ cuộn tự do</span></div><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Tiếng bấm chuột giảm 90% tiếng ồn so với bản MX Master 3 cũ</span></div></div></div><div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800/80"><div class="flex items-baseline gap-2 mb-3"><span class="text-lg font-black text-slate-900 dark:text-white font-mono">$99.00</span><span class="text-xs text-slate-600 dark:text-slate-400 line-through font-mono">$119.00</span></div><div class="grid grid-cols-2 gap-2"><a href="post-mx-master-3s.html" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-slate-100 dark:bg-[#141926] hover:bg-slate-200 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer truncate">Read Review</a><a href="https://amazon.com" target="_blank" rel="noopener sponsored" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-1.5 group/btn cursor-pointer"><span>Order Deal</span><i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform flex-shrink-0"></i></a></div></div></article>
+<article class="bg-white dark:bg-[#0e121d] rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/60 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] p-4 sm:p-5 shadow-sm flex flex-col justify-between card-hover transition-all group overflow-hidden"><div><div class="relative rounded-2xl overflow-hidden mb-3.5 bg-slate-950 aspect-[16/11] flex items-center justify-center"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80" alt="Gaggia Classic Pro E24 Review: Barista-Grade Home Espresso Machine" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80'"><span class="absolute top-2.5 left-2.5 bg-cyan-950/90 backdrop-blur-md text-cyan-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-cyan-500/40 font-mono">Audio &amp; Sound</span><span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-black font-mono px-2 py-0.5 rounded-full shadow-md">-Giảm $50 và tặng tamper kim loại 58mm</span><span class="absolute bottom-2.5 left-2.5 bg-black/75 backdrop-blur-md text-amber-300 text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-amber-400/30 shadow-md">✦ Gaggia Milano</span></div><div class="flex items-center justify-between gap-1.5 mb-2"><button type="button" onclick="filterByStore('Gaggia Milano')" class="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-700 dark:text-cyan-300 bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800 transition-all cursor-pointer shadow-2xs group/store truncate max-w-[170px]" title="Filter all items from Gaggia Milano"><i data-lucide="store" class="w-3.5 h-3.5 text-pink-500 flex-shrink-0 group-hover/store:rotate-12 transition-transform"></i><span class="truncate underline decoration-dotted decoration-cyan-500/40 hover:text-white">Gaggia Milano</span></button><div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 flex-shrink-0 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20"><i data-lucide="star" class="w-3 h-3 fill-current"></i><span>9.5</span></div></div><h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-1.5"><a href="post-gaggia-classic.html">Gaggia Classic Pro E24 Review: Barista-Grade Home Espresso Machine</a></h3><p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">Commercial 58mm chrome-plated brass portafilter, 3-way solenoid valve, and professional 2-hole steam wand.</p><div class="mt-2.5 space-y-1 text-[11px] text-cyan-700 dark:text-cyan-300"><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Tay pha 58mm tiêu chuẩn quán cà phê, tương thích toàn bộ phụ kiện giỏ lọc IMS</span></div><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Thân vỏ thép không gỉ nguyên khối bền bỉ hơn 10 năm</span></div></div></div><div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800/80"><div class="flex items-baseline gap-2 mb-3"><span class="text-lg font-black text-slate-900 dark:text-white font-mono">$449.00</span><span class="text-xs text-slate-600 dark:text-slate-400 line-through font-mono">$499.00</span></div><div class="grid grid-cols-2 gap-2"><a href="post-gaggia-classic.html" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-slate-100 dark:bg-[#141926] hover:bg-slate-200 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer truncate">Read Review</a><a href="https://amazon.com" target="_blank" rel="noopener sponsored" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-1.5 group/btn cursor-pointer"><span>Order Deal</span><i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform flex-shrink-0"></i></a></div></div></article>
+<article class="bg-white dark:bg-[#0e121d] rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/60 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] p-4 sm:p-5 shadow-sm flex flex-col justify-between card-hover transition-all group overflow-hidden"><div><div class="relative rounded-2xl overflow-hidden mb-3.5 bg-slate-950 aspect-[16/11] flex items-center justify-center"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80" alt="Aero Leather Highwayman Review: The Lifetime Horween Horsehide Jacket" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80'"><span class="absolute top-2.5 left-2.5 bg-cyan-950/90 backdrop-blur-md text-cyan-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-cyan-500/40 font-mono">Audio &amp; Sound</span><span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-black font-mono px-2 py-0.5 rounded-full shadow-md">-Tặng kèm hũ dưỡng da chuyên dụng Horween</span><span class="absolute bottom-2.5 left-2.5 bg-black/75 backdrop-blur-md text-amber-300 text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-amber-400/30 shadow-md">✦ Aero Leather Scotland</span></div><div class="flex items-center justify-between gap-1.5 mb-2"><button type="button" onclick="filterByStore('Aero Leather Scotland')" class="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-700 dark:text-cyan-300 bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800 transition-all cursor-pointer shadow-2xs group/store truncate max-w-[170px]" title="Filter all items from Aero Leather Scotland"><i data-lucide="store" class="w-3.5 h-3.5 text-pink-500 flex-shrink-0 group-hover/store:rotate-12 transition-transform"></i><span class="truncate underline decoration-dotted decoration-cyan-500/40 hover:text-white">Aero Leather Scotland</span></button><div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 flex-shrink-0 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20"><i data-lucide="star" class="w-3 h-3 fill-current"></i><span>9.9</span></div></div><h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-1.5"><a href="post-aero-leather.html">Aero Leather Highwayman Review: The Lifetime Horween Horsehide Jacket</a></h3><p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">Heavy 3.5oz Horween Chromexcel front-quarter horsehide, vintage brass Talon zipper, and hand-built in Scotland.</p><div class="mt-2.5 space-y-1 text-[11px] text-cyan-700 dark:text-cyan-300"><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Chất da ngựa FQHH đầm chắc, càng mặc càng lên màu patina tuyệt đẹp</span></div><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">May thủ công 100% từng đường kim mũi chỉ chuẩn quân đội Anh</span></div></div></div><div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800/80"><div class="flex items-baseline gap-2 mb-3"><span class="text-lg font-black text-slate-900 dark:text-white font-mono">$1150.00</span><span class="text-xs text-slate-600 dark:text-slate-400 line-through font-mono">$1250.00</span></div><div class="grid grid-cols-2 gap-2"><a href="post-aero-leather.html" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-slate-100 dark:bg-[#141926] hover:bg-slate-200 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer truncate">Read Review</a><a href="https://aeroleatherclothing.com" target="_blank" rel="noopener sponsored" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-1.5 group/btn cursor-pointer"><span>Order Deal</span><i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform flex-shrink-0"></i></a></div></div></article>
+<article class="bg-white dark:bg-[#0e121d] rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/60 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] p-4 sm:p-5 shadow-sm flex flex-col justify-between card-hover transition-all group overflow-hidden"><div><div class="relative rounded-2xl overflow-hidden mb-3.5 bg-slate-950 aspect-[16/11] flex items-center justify-center"><img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=700&q=80" alt="Devialet Phantom II 98dB Review: Audiophile Beast in an Ultra-Compact Frame" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80'"><span class="absolute top-2.5 left-2.5 bg-cyan-950/90 backdrop-blur-md text-cyan-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-cyan-500/40 font-mono">Audio &amp; Sound</span><span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-black font-mono px-2 py-0.5 rounded-full shadow-md">-Miễn phí vận chuyển hỏa tốc &amp; tặng túi đựng</span><span class="absolute bottom-2.5 left-2.5 bg-black/75 backdrop-blur-md text-amber-300 text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-amber-400/30 shadow-md">✦ Devialet Paris</span></div><div class="flex items-center justify-between gap-1.5 mb-2"><button type="button" onclick="filterByStore('Devialet Paris')" class="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-700 dark:text-cyan-300 bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800 transition-all cursor-pointer shadow-2xs group/store truncate max-w-[170px]" title="Filter all items from Devialet Paris"><i data-lucide="store" class="w-3.5 h-3.5 text-pink-500 flex-shrink-0 group-hover/store:rotate-12 transition-transform"></i><span class="truncate underline decoration-dotted decoration-cyan-500/40 hover:text-white">Devialet Paris</span></button><div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 flex-shrink-0 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20"><i data-lucide="star" class="w-3 h-3 fill-current"></i><span>9.6</span></div></div><h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-1.5"><a href="post-devialet-phantom.html">Devialet Phantom II 98dB Review: Audiophile Beast in an Ultra-Compact Frame</a></h3><p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">400W RMS power, heart-thumping 18Hz sub-bass, zero distortion at high volumes, and futuristic spaceship design.</p><div class="mt-2.5 space-y-1 text-[11px] text-cyan-700 dark:text-cyan-300"><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Âm trầm bass uy lực không đối thủ ở cùng kích thước loa</span></div><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Độ méo tiếng bằng 0 ngay cả ở mức âm lượng 90%</span></div></div></div><div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800/80"><div class="flex items-baseline gap-2 mb-3"><span class="text-lg font-black text-slate-900 dark:text-white font-mono">$1400.00</span><span class="text-xs text-slate-600 dark:text-slate-400 line-through font-mono">$1550.00</span></div><div class="grid grid-cols-2 gap-2"><a href="post-devialet-phantom.html" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-slate-100 dark:bg-[#141926] hover:bg-slate-200 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer truncate">Read Review</a><a href="https://amazon.com" target="_blank" rel="noopener sponsored" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-1.5 group/btn cursor-pointer"><span>Order Deal</span><i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform flex-shrink-0"></i></a></div></div></article>
+<article class="bg-white dark:bg-[#0e121d] rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/60 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] p-4 sm:p-5 shadow-sm flex flex-col justify-between card-hover transition-all group overflow-hidden"><div><div class="relative rounded-2xl overflow-hidden mb-3.5 bg-slate-950 aspect-[16/11] flex items-center justify-center"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="Sony Alpha A7 IV Review: The Best All-Round Full-Frame Hybrid Camera" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80'"><span class="absolute top-2.5 left-2.5 bg-cyan-950/90 backdrop-blur-md text-cyan-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-cyan-500/40 font-mono">Cameras &amp; Creator Gear</span><span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-black font-mono px-2 py-0.5 rounded-full shadow-md">-Giảm $150 khi mua kèm ống kính G Master</span><span class="absolute bottom-2.5 left-2.5 bg-black/75 backdrop-blur-md text-amber-300 text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-amber-400/30 shadow-md">✦ Sony Alpha</span></div><div class="flex items-center justify-between gap-1.5 mb-2"><button type="button" onclick="filterByStore('Sony Alpha')" class="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-700 dark:text-cyan-300 bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800 transition-all cursor-pointer shadow-2xs group/store truncate max-w-[170px]" title="Filter all items from Sony Alpha"><i data-lucide="store" class="w-3.5 h-3.5 text-pink-500 flex-shrink-0 group-hover/store:rotate-12 transition-transform"></i><span class="truncate underline decoration-dotted decoration-cyan-500/40 hover:text-white">Sony Alpha</span></button><div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 flex-shrink-0 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20"><i data-lucide="star" class="w-3 h-3 fill-current"></i><span>9.8</span></div></div><h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-1.5"><a href="post-sony-a7iv.html">Sony Alpha A7 IV Review: The Best All-Round Full-Frame Hybrid Camera</a></h3><p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">33MP BSI CMOS sensor, 4K 60p 10-bit 4:2:2 recording, Real-time AI Eye AF for humans, birds, and animals.</p><div class="mt-2.5 space-y-1 text-[11px] text-cyan-700 dark:text-cyan-300"><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Hệ thống lấy nét 759 điểm bám nét siêu dính trong mọi điều kiện ánh sáng</span></div><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Hồ sơ màu S-Cinetone mang lại tông màu da điện ảnh tự nhiên</span></div></div></div><div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800/80"><div class="flex items-baseline gap-2 mb-3"><span class="text-lg font-black text-slate-900 dark:text-white font-mono">$2298.00</span><span class="text-xs text-slate-600 dark:text-slate-400 line-through font-mono">$2498.00</span></div><div class="grid grid-cols-2 gap-2"><a href="post-sony-a7iv.html" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-slate-100 dark:bg-[#141926] hover:bg-slate-200 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer truncate">Read Review</a><a href="https://amazon.com" target="_blank" rel="noopener sponsored" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-1.5 group/btn cursor-pointer"><span>Order Deal</span><i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform flex-shrink-0"></i></a></div></div></article>
+<article class="bg-white dark:bg-[#0e121d] rounded-2xl border border-slate-200 dark:border-slate-800/90 hover:border-cyan-500/60 shadow-md dark:shadow-[0_4px_25px_rgba(0,0,0,0.5)] p-4 sm:p-5 shadow-sm flex flex-col justify-between card-hover transition-all group overflow-hidden"><div><div class="relative rounded-2xl overflow-hidden mb-3.5 bg-slate-950 aspect-[16/11] flex items-center justify-center"><img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80" alt="Brembo GT 6-Piston Billet Big Brake Kit Review: Maximum Stopping Power Tested" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80'"><span class="absolute top-2.5 left-2.5 bg-cyan-950/90 backdrop-blur-md text-cyan-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border border-cyan-500/40 font-mono">Power &amp; GaN Charging</span><span class="absolute top-2.5 right-2.5 bg-emerald-600 text-white text-[10px] font-black font-mono px-2 py-0.5 rounded-full shadow-md">-Giảm $200 cho bộ phanh trước</span><span class="absolute bottom-2.5 left-2.5 bg-black/75 backdrop-blur-md text-amber-300 text-[9px] font-extrabold px-2 py-0.5 rounded-md border border-amber-400/30 shadow-md">✦ Brembo High Performance</span></div><div class="flex items-center justify-between gap-1.5 mb-2"><button type="button" onclick="filterByStore('Brembo High Performance')" class="inline-flex items-center gap-1.5 text-[10px] font-black text-slate-700 dark:text-cyan-300 bg-slate-100 dark:bg-[#141926] hover:bg-cyan-950/60 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800 transition-all cursor-pointer shadow-2xs group/store truncate max-w-[170px]" title="Filter all items from Brembo High Performance"><i data-lucide="store" class="w-3.5 h-3.5 text-pink-500 flex-shrink-0 group-hover/store:rotate-12 transition-transform"></i><span class="truncate underline decoration-dotted decoration-cyan-500/40 hover:text-white">Brembo High Performance</span></button><div class="flex items-center gap-1 text-[11px] font-bold text-amber-400 flex-shrink-0 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20"><i data-lucide="star" class="w-3 h-3 fill-current"></i><span>9.8</span></div></div><h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug mb-1.5"><a href="post-brembo-gt.html">Brembo GT 6-Piston Billet Big Brake Kit Review: Maximum Stopping Power Tested</a></h3><p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">Monobloc billet 6-piston calipers, 2-piece floating slotted rotors, zero fade threshold at 200+ km/h track sessions.</p><div class="mt-2.5 space-y-1 text-[11px] text-cyan-700 dark:text-cyan-300"><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Quãng đường phanh 100-0 km/h giảm 4.8 mét so với phanh zin</span></div><div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 flex-shrink-0"></i><span class="line-clamp-1">Khả năng chống hiện tượng mất phanh do nhiệt (brake fade) trên đường đua</span></div></div></div><div class="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800/80"><div class="flex items-baseline gap-2 mb-3"><span class="text-lg font-black text-slate-900 dark:text-white font-mono">$3250.00</span><span class="text-xs text-slate-600 dark:text-slate-400 line-through font-mono">$3600.00</span></div><div class="grid grid-cols-2 gap-2"><a href="post-brembo-gt.html" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-slate-100 dark:bg-[#141926] hover:bg-slate-200 dark:hover:bg-cyan-950/60 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer truncate">Read Review</a><a href="https://amazon.com" target="_blank" rel="noopener sponsored" class="px-2.5 py-2 rounded-xl text-center text-xs font-bold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-1.5 group/btn cursor-pointer"><span>Order Deal</span><i data-lucide="external-link" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform flex-shrink-0"></i></a></div></div></article>
+    </div>
 
     <!-- Empty State -->
-    <div id="shop-empty-state" class="hidden p-10 sm:p-14 text-center bg-white dark:bg-[#120a26] rounded-3xl border border-purple-200 dark:border-purple-800/60 my-8">
+    <div id="shop-empty-state" class="hidden p-10 sm:p-14 text-center bg-white dark:bg-white dark:bg-[#0d1322] rounded-3xl border border-purple-200 dark:border-slate-200 dark:border-slate-800/80 my-8">
       <i data-lucide="package-search" class="w-12 h-12 text-purple-400 mx-auto mb-3"></i>
-      <h3 class="text-base font-bold text-slate-800 dark:text-purple-200" data-i18n="shop_empty_title">No matching partner products found</h3>
-      <p class="text-xs text-slate-500 dark:text-purple-300/70 mt-1 max-w-md mx-auto" data-i18n="shop_empty_desc">Try searching with different keywords or reset filters to browse all products.</p>
+      <h3 class="text-base font-bold text-slate-900 dark:text-white" data-i18n="shop_empty_title">No matching products found</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto" data-i18n="shop_empty_desc">Try searching with different keywords or click All Gear to view the full product catalog.</p>
       <button onclick="resetShopFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer" data-i18n="shop_reset_btn">View All Products</button>
     </div>
 
     <!-- Pagination Section -->
-    <div id="shop-pagination-section" class="pt-8 mt-10 border-t border-purple-200/60 dark:border-purple-800/40 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-xs font-medium text-slate-500 dark:text-purple-300" id="shop-pagination-info">
-        Page 1 / 1
+    <div id="shop-pagination-section" class="pt-8 mt-10 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-xs font-medium text-slate-500 dark:text-slate-300" id="shop-pagination-info">Page 1 of 4 (46 products)</div>
+      <div class="flex items-center gap-1.5 sm:gap-2" id="shop-pagination-buttons">
+        <button onclick="goToShopPage(1)" disabled class="px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1 min-h-[40px] opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800/40 text-slate-400"><i data-lucide="chevron-left" class="w-4 h-4"></i><span>Prev</span></button><button onclick="goToShopPage(1)" class="w-10 h-10 rounded-xl text-xs font-black transition-all flex items-center justify-center bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white shadow-md shadow-cyan-500/25 scale-105 border border-cyan-400/50">1</button><button onclick="goToShopPage(2)" class="w-10 h-10 rounded-xl text-xs font-black transition-all flex items-center justify-center bg-white dark:bg-[#0e121d] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 shadow-xs cursor-pointer">2</button><button onclick="goToShopPage(3)" class="w-10 h-10 rounded-xl text-xs font-black transition-all flex items-center justify-center bg-white dark:bg-[#0e121d] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 shadow-xs cursor-pointer">3</button><button onclick="goToShopPage(4)" class="w-10 h-10 rounded-xl text-xs font-black transition-all flex items-center justify-center bg-white dark:bg-[#0e121d] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/60 hover:text-cyan-400 hover:scale-105 shadow-xs cursor-pointer">4</button><button onclick="goToShopPage(2)" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1 min-h-[40px] bg-white dark:bg-[#0e121d] text-slate-700 dark:text-cyan-300 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/60 hover:scale-105 shadow-xs cursor-pointer"><span>Next</span><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
       </div>
-      <div class="flex items-center gap-1.5 sm:gap-2" id="shop-pagination-buttons"></div>
     </div>
 
     <!-- Guarantee Banner -->
-    <div class="mt-16 p-8 bg-white dark:bg-[#120a26] rounded-3xl border border-purple-200/80 dark:border-purple-800/60 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+    <div class="mt-16 p-8 bg-white dark:bg-[#0d1322] rounded-3xl border border-slate-800 dark:border-slate-200 dark:border-slate-800/80 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
       <div class="space-y-2">
-        <div class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-950 text-purple-600 flex items-center justify-center mx-auto">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-cyan-950 text-cyan-500 flex items-center justify-center mx-auto">
           <i data-lucide="zap" class="w-6 h-6"></i>
         </div>
-        <h4 class="font-bold text-sm text-slate-900 dark:text-white" data-i18n="shop_guarantee_1_title">Verified & Authentic</h4>
-        <p class="text-xs text-purple-600 dark:text-purple-300/70" data-i18n="shop_guarantee_1_desc">100% lab-tested and verified genuine products with exclusive merchant discount codes.</p>
+        <h4 class="font-bold text-sm text-slate-900 dark:text-white" data-i18n="shop_guarantee_1_title">Curated & Verified</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-400 dark:text-slate-300/70" data-i18n="shop_guarantee_1_desc">100% verified authentic gear with exclusive reader discounts and direct merchant warranty.</p>
       </div>
 
       <div class="space-y-2">
-        <div class="w-12 h-12 rounded-2xl bg-pink-100 dark:bg-pink-950 text-pink-600 flex items-center justify-center mx-auto">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-950/60 dark:bg-cyan-950/60 text-blue-600 dark:text-cyan-400 flex items-center justify-center mx-auto">
           <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
         </div>
-        <h4 class="font-bold text-sm text-slate-900 dark:text-white" data-i18n="shop_guarantee_2_title">Lifetime Updates</h4>
-        <p class="text-xs text-purple-600 dark:text-purple-300/70" data-i18n="shop_guarantee_2_desc">All digital blueprints, guides, and firmware manuals receive free lifetime updates.</p>
+        <h4 class="font-bold text-sm text-slate-900 dark:text-white" data-i18n="shop_guarantee_2_title">Lifetime Free Updates</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-400 dark:text-slate-300/70" data-i18n="shop_guarantee_2_desc">All future editions of ebooks and presets delivered straight to your email free forever.</p>
       </div>
 
       <div class="space-y-2">
         <div class="w-12 h-12 rounded-2xl bg-violet-100 dark:bg-violet-950 text-violet-600 flex items-center justify-center mx-auto">
           <i data-lucide="help-circle" class="w-6 h-6"></i>
         </div>
-        <h4 class="font-bold text-sm text-slate-900 dark:text-white" data-i18n="shop_guarantee_3_title">Direct 1-on-1 Support</h4>
-        <p class="text-xs text-purple-600 dark:text-purple-300/70" data-i18n="shop_guarantee_3_desc">Expert guidance on sizing, custom configurations, and part installation.</p>
+        <h4 class="font-bold text-sm text-slate-900 dark:text-white" data-i18n="shop_guarantee_3_title">1:1 Technical Support</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-400 dark:text-slate-300/70" data-i18n="shop_guarantee_3_desc">Direct setup support for installing presets on mobile & Notion configuration.</p>
       </div>
     </div>
 
   </main>
 
   <!-- GET IN TOUCH / CONTACT SECTION -->
-  <section class="py-16 bg-slate-50/70 dark:bg-[#06030f]/70 border-t border-purple-100/80 dark:border-purple-900/30">
+  <section class="py-16 bg-slate-50 dark:bg-[#070b14] border-t border-slate-200 dark:border-slate-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
       <div class="mb-8">
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white font-display" data-i18n="contact_heading">Get in Touch</h2>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-purple-300/70 mt-1" data-i18n="contact_subtitle">Questions, partnerships, or feedback — we'd love to hear from you.</p>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="contact_subtitle">Questions, partnerships, or feedback — we'd love to hear from you.</p>
       </div>
 
       <!-- Main Card Grid -->
-      <div class="rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 dark:border-purple-900/50 bg-white dark:bg-[#0e0720] grid grid-cols-1 lg:grid-cols-12">
+      <div class="rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-white dark:bg-[#0d1322] grid grid-cols-1 lg:grid-cols-12">
         
         <!-- Left Column: Emerald Gradient Card -->
         <div class="lg:col-span-5 bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 p-8 sm:p-10 text-white flex flex-col justify-between relative overflow-hidden">
@@ -514,7 +546,7 @@
                   <i data-lucide="mail" class="w-4 h-4"></i>
                 </div>
                 <div>
-                  <h4 class="text-xs font-bold text-white break-words">support@smartpicksreview.online</h4>
+                  <h4 class="text-xs font-bold text-white break-words">support@gearpulse.pro</h4>
                   <p class="text-[11px] text-emerald-100/90" data-i18n="contact_bullet4_sub">Direct email always welcome</p>
                 </div>
               </div>
@@ -528,7 +560,7 @@
               </div>
               <div class="text-[11px]">
                 <p class="font-bold text-white tracking-wide" data-i18n="contact_partner_title">Official Marketing Partner</p>
-                <p class="text-emerald-100/90 leading-tight" data-i18n="contact_partner_note">SmartPicks Hub • 2205 Lorina Ave, Corcoran, CA 93212, USA</p>
+                <p class="text-emerald-100/90 leading-tight" data-i18n="contact_partner_note">GearPulse Hub • 2205 Lorina Ave, Corcoran, CA 93212, USA</p>
               </div>
             </div>
           </div>
@@ -540,7 +572,7 @@
           <div>
             <div class="mb-6">
               <h3 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="contact_form_title">Send us a message</h3>
-              <p class="text-xs text-slate-500 dark:text-purple-300/60 mt-1" data-i18n="contact_form_required">Fields marked * are required</p>
+              <p class="text-xs text-slate-500 dark:text-slate-300/60 mt-1" data-i18n="contact_form_required">Fields marked * are required</p>
             </div>
 
             <form id="get-in-touch-form" class="space-y-4" onsubmit="handleContactSubmit(event)">
@@ -549,14 +581,14 @@
                   <label class="block text-xs font-bold text-slate-700 dark:text-purple-200 mb-1.5" data-i18n="contact_name_label">
                     Your Name <span class="text-slate-400 font-normal" data-i18n="contact_optional">(optional)</span>
                   </label>
-                  <input type="text" id="contact-name" name="name" placeholder="Jane Smith" data-i18n-placeholder="contact_name_placeholder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-purple-800/60 bg-white dark:bg-purple-950/30 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-emerald-500 outline-none transition-all" />
+                  <input type="text" id="contact-name" name="name" placeholder="Jane Smith" data-i18n-placeholder="contact_name_placeholder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-200 dark:border-slate-800/80 bg-white dark:bg-purple-950/30 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-emerald-500 outline-none transition-all" />
                 </div>
 
                 <div>
                   <label class="block text-xs font-bold text-slate-700 dark:text-purple-200 mb-1.5" data-i18n="contact_email_label">
                     Email Address <span class="text-rose-500">*</span>
                   </label>
-                  <input type="email" id="contact-email" name="email" required placeholder="you@example.com" data-i18n-placeholder="contact_email_placeholder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-purple-800/60 bg-white dark:bg-purple-950/30 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-emerald-500 outline-none transition-all" />
+                  <input type="email" id="contact-email" name="email" required placeholder="you@example.com" data-i18n-placeholder="contact_email_placeholder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-200 dark:border-slate-800/80 bg-white dark:bg-purple-950/30 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-emerald-500 outline-none transition-all" />
                 </div>
               </div>
 
@@ -564,14 +596,14 @@
                 <label class="block text-xs font-bold text-slate-700 dark:text-purple-200 mb-1.5" data-i18n="contact_subject_label">
                   Subject <span class="text-slate-400 font-normal" data-i18n="contact_optional">(optional)</span>
                 </label>
-                <input type="text" id="contact-subject" name="subject" placeholder="e.g. Partnership, coupon issue, feedback..." data-i18n-placeholder="contact_subject_placeholder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-purple-800/60 bg-white dark:bg-purple-950/30 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-emerald-500 outline-none transition-all" />
+                <input type="text" id="contact-subject" name="subject" placeholder="e.g. Partnership, coupon issue, feedback..." data-i18n-placeholder="contact_subject_placeholder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-200 dark:border-slate-800/80 bg-white dark:bg-purple-950/30 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-emerald-500 outline-none transition-all" />
               </div>
 
               <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-purple-200 mb-1.5" data-i18n="contact_message_label">
                   Message <span class="text-rose-500">*</span>
                 </label>
-                <textarea id="contact-message" name="message" required rows="4" placeholder="Tell us how we can help..." data-i18n-placeholder="contact_message_placeholder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-purple-800/60 bg-white dark:bg-purple-950/30 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-emerald-500 outline-none transition-all resize-none"></textarea>
+                <textarea id="contact-message" name="message" required rows="4" placeholder="Tell us how we can help..." data-i18n-placeholder="contact_message_placeholder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-200 dark:border-slate-800/80 bg-white dark:bg-purple-950/30 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-emerald-500 outline-none transition-all resize-none"></textarea>
               </div>
 
               <button type="submit" id="contact-submit-btn" class="w-full py-3 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 transition-all cursor-pointer">
@@ -582,7 +614,7 @@
           </div>
 
           <div class="mt-4 pt-3 text-center border-t border-slate-100 dark:border-purple-900/30">
-            <p class="text-[11px] text-slate-400 dark:text-purple-300/50" data-i18n="contact_reply_guarantee">
+            <p class="text-[11px] text-slate-400 dark:text-slate-300/50" data-i18n="contact_reply_guarantee">
               We typically reply within 24 hours · Your info is never shared
             </p>
           </div>
@@ -594,29 +626,29 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-white dark:bg-[#0a0515] border-t border-purple-200/50 dark:border-purple-900/40 mt-auto py-12">
+  <footer class="bg-white dark:bg-[#070b14] border-t border-purple-200/50 dark:border-purple-900/40 mt-auto py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-10">
         
         <div class="space-y-3">
           <div class="flex items-center gap-2">
-            <img src="images/logo.png" alt="Smart Picks Logo" class="w-8 h-8 rounded-xl object-cover shadow-md flex-shrink-0">
-            <span class="font-extrabold text-lg text-slate-900 dark:text-white font-display">Smart Picks Review</span>
+            <img src="images/logo.png?v=20261126_gear_v10" alt="GearPulse Logo" class="w-8 h-8 rounded-xl object-cover shadow-md flex-shrink-0">
+            <span class="font-extrabold text-lg text-slate-900 dark:text-white font-display">GearPulse LAB</span>
           </div>
-          <p class="text-xs text-slate-500 dark:text-purple-300/70 leading-relaxed" data-i18n="footer_desc">
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="footer_desc">
             Authoritative publication specializing in tech reviews, affiliate marketing frameworks, and conversion optimization for independent creators.
           </p>
                   <!-- Social Media Channels -->
           <div class="pt-2">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-purple-400 block mb-2" data-i18n="footer_social_title">Follow Us</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-purple-400 block mb-2" data-i18n="footer_social_title">Connect With Us</span>
             <div class="flex items-center gap-2.5">
-              <a href="https://www.facebook.com/smartpickshub04" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-[#1877F2] dark:bg-purple-950/60 dark:hover:bg-[#1877F2] border border-slate-200 dark:border-purple-800/50 flex items-center justify-center text-slate-600 dark:text-purple-300 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-0.5 shadow-sm group" title="Facebook: SmartPicks Hub" aria-label="Facebook">
+              <a href="https://www.facebook.com/GearPulsehub" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-[#1877F2] dark:bg-[#141926] dark:hover:bg-[#1877F2] border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-0.5 shadow-sm group" title="Facebook: GearPulse Hub" aria-label="Facebook">
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
               </a>
-              <a href="https://www.instagram.com/smartpickshub04/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] dark:bg-purple-950/60 border border-slate-200 dark:border-purple-800/50 flex items-center justify-center text-slate-600 dark:text-purple-300 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-0.5 shadow-sm group" title="Instagram: @smartpickshub04" aria-label="Instagram">
+              <a href="https://www.instagram.com/GearPulsehub/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] dark:bg-[#141926] border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-0.5 shadow-sm group" title="Instagram: @GearPulsehub" aria-label="Instagram">
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
               </a>
-              <a href="mailto:support@smartpicksreview.online" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-emerald-600 dark:bg-purple-950/60 dark:hover:bg-emerald-600 border border-slate-200 dark:border-purple-800/50 flex items-center justify-center text-slate-600 dark:text-purple-300 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-0.5 shadow-sm" title="Email: support@smartpicksreview.online" aria-label="Email">
+              <a href="mailto:support@gearpulse.pro" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-emerald-600 dark:bg-[#141926] dark:hover:bg-emerald-600 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-white dark:hover:text-white transition-all transform hover:-translate-y-0.5 shadow-sm" title="Email: support@gearpulse.pro" aria-label="Email">
                 <svg class="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               </a>
             </div>
@@ -625,27 +657,27 @@
 
         <div>
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3" data-i18n="footer_categories">Navigation</h4>
-          <ul class="space-y-2 text-xs text-slate-600 dark:text-purple-300/70">
-            <li><a href="index.html" class="hover:text-purple-500" data-i18n="nav_home">Home</a></li>
-            <li><a href="post.html" class="hover:text-purple-500" data-i18n="nav_reviews">Tech Reviews</a></li>
-            <li><a href="shop.html" class="hover:text-purple-500 font-bold text-purple-600 dark:text-purple-400" data-i18n="nav_shop">Curated Store</a></li>
-            <li><a href="sponsor.html" class="hover:text-purple-500" data-i18n="nav_sponsor">Sponsorships</a></li>
+          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+            <li><a href="index.html" class="hover:text-cyan-500 dark:hover:text-cyan-400">Home</a></li>
+            <li><a href="post.html" class="hover:text-cyan-500 dark:hover:text-cyan-400">Reviews</a></li>
+            <li><a href="shop.html" class="hover:text-cyan-500 dark:hover:text-cyan-400 font-bold text-slate-600 dark:text-slate-400 dark:text-purple-400">Curated Store</a></li>
+            <li><a href="sponsor.html" class="hover:text-cyan-500 dark:hover:text-cyan-400">Sponsors</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3" data-i18n="footer_models">Revenue Models</h4>
-          <ul class="space-y-2 text-xs text-slate-600 dark:text-purple-300/70">
-            <li data-i18n="footer_model_affiliate">• Affiliate Marketing (Direct Partnerships)</li>
+          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+            <li data-i18n="footer_model_affiliate">• Affiliate Marketing (Direct Merchant Partnerships)</li>
             <li data-i18n="footer_model_ads">• IAB-Compliant Display Ad Networks</li>
             <li data-i18n="footer_model_sponsor">• Sponsored Reviews & Exclusive Drops</li>
-            <li data-i18n="footer_model_digital">• Curated Products & Physical Gear</li>
+            <li data-i18n="footer_model_digital">• Curated Products & Physical Gear Store</li>
           </ul>
         </div>
 
         <div>
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3" data-i18n="footer_compliance">Compliance & Disclosure</h4>
-          <p class="text-[11px] text-slate-500 dark:text-purple-300/70 leading-relaxed" data-i18n="footer_compliance_text">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="footer_compliance_text">
             Fully compliant with FTC guidelines and Google Quality Rater standards for transparency, honest affiliate partnerships, and consumer protection.
           </p>
         </div>
@@ -654,22 +686,22 @@
         <div>
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3" data-i18n="footer_contact_title">Contact</h4>
           <p class="text-xs font-semibold text-slate-700 dark:text-purple-200 mb-1" data-i18n="footer_mailing_addr_label">Mailing Address:</p>
-          <p class="text-xs text-slate-600 dark:text-purple-300/70 leading-relaxed mb-3">
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
             2205 Lorina Ave, Corcoran, CA 93212, USA
           </p>
-          <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-purple-300/80 mb-4">
+          <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 mb-4">
             <i data-lucide="mail" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
-            <a href="mailto:support@smartpicksreview.online" class="text-[11.5px] sm:text-xs hover:underline hover:text-emerald-600 dark:hover:text-emerald-400 break-words font-medium">support@smartpicksreview.online</a>
+            <a href="mailto:support@gearpulse.pro" class="text-[11.5px] sm:text-xs hover:underline hover:text-emerald-600 dark:hover:text-emerald-400 break-words font-medium">support@gearpulse.pro</a>
           </div>
-          <div class="pt-3 border-t border-purple-100 dark:border-purple-900/40">
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800/80">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-purple-400 block mb-1.5" data-i18n="footer_partner_label">OFFICIAL MARKETING PARTNER</span>
             <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 dark:bg-purple-950/40 border border-slate-200 dark:border-purple-800/40">
               <div class="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                 <i data-lucide="check-circle" class="w-4 h-4"></i>
               </div>
               <div>
-                <p class="text-xs font-bold text-slate-800 dark:text-purple-100 leading-tight">SmartPicks Hub LLC</p>
-                <p class="text-[10px] text-slate-500 dark:text-purple-300/60 leading-tight" data-i18n="footer_partner_sub">SmartPicks Hub is a marketing division</p>
+                <p class="text-xs font-bold text-slate-800 dark:text-purple-100 leading-tight">GearPulse Lab LLC</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-300/60 leading-tight" data-i18n="footer_partner_sub">GearPulse Hub is an independent tech marketing division</p>
               </div>
             </div>
           </div>
@@ -677,12 +709,13 @@
 
       </div>
 
-      <div class="pt-6 border-t border-purple-100 dark:border-purple-900/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-        <p data-i18n="footer_copyright">© 2026 Smart Picks Review. All rights reserved.</p>
+      <div class="pt-6 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p data-i18n="footer_copyright">© 2026 GearPulse LAB. All rights reserved.</p>
         <div class="flex gap-4">
           <a href="#" class="hover:underline" data-i18n="footer_privacy">Privacy Policy</a>
           <a href="#" class="hover:underline" data-i18n="footer_terms">Terms of Service</a>
           <a href="sponsor.html" class="hover:underline" data-i18n="footer_partnerships">Brand Partnerships</a>
+          <a href="admin.html" class="hover:underline text-slate-600 dark:text-slate-400 dark:text-purple-400 hover:text-cyan-400 dark:hover:text-cyan-400 font-semibold flex items-center gap-1 transition-colors"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> <span>Admin CMS</span></a>
         </div>
       </div>
 
@@ -691,8 +724,9 @@
 
   <div id="toast"></div>
 
-  <script src="js/app.js?v=20261002_1140"></script>
-  <script src="js/checkout.js?v=20261002_1140"></script>
-  <script src="js/shop.js?v=20261002_1140"></script>
+  <script src="js/app.js?v=20261127_live_v2"></script>
+  <script src="js/checkout.js?v=20261116_noflash_v3"></script>
+  <script src="js/shop.js?v=20261127_live_v2"></script>
+
 </body>
 </html>

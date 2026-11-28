@@ -1535,7 +1535,7 @@ function renderShopPage() {
     const feats = (lang === 'vi' && prod.featuresVi) ? prod.featuresVi : ((lang === 'zh' && prod.featuresZh) ? prod.featuresZh : (prod.featuresEn || prod.features));
     const badge = (lang === 'vi' && prod.badgeVi) ? prod.badgeVi : ((lang === 'zh' && prod.badgeZh) ? prod.badgeZh : (prod.badgeEn || prod.badge));
     const shop = prod.shopName || prod.brand || 'Partner Store';
-    const rating = prod.rating || 9.8;
+    const rating = prod.rating || 4.8;
 
     let priceStr = '';
     let origStr = '';
