@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="120" fill="#0f172a" stroke="url(#cyanGrad)" stroke-width="12" />
+  <polyline points="40,128 75,128 100,65 128,195 156,45 184,160 205,128 225,128" 
+            fill="none" stroke="url(#cyanGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+  <polyline points="40,128 75,128 100,65 128,195 156,45 184,160 205,128 225,128" 
+            fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

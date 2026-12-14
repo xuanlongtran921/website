@@ -82,16 +82,19 @@ window.openCheckoutModal = function(productId) {
 
 function formatCurrency(amount, lang) {
   const curr = (typeof window.getCurrentCurrency === 'function') ? window.getCurrentCurrency() : (localStorage.getItem('preferred_currency') || 'USD');
+  const numAmount = parseFloat(String(amount ?? '').replace(/[^0-9.]/g, '')) || 0;
   if (curr === 'USD') {
     if (currentProduct && currentProduct.priceUsd && amount === currentProduct.price) {
-      return `$${currentProduct.priceUsd.toFixed(2)}`;
+      const pUsd = parseFloat(String(currentProduct.priceUsd).replace(/[^0-9.]/g, ''));
+      if (!isNaN(pUsd)) return `$${pUsd.toFixed(2)}`;
     }
     if (currentProduct && currentProduct.originalPriceUsd && amount === currentProduct.originalPrice) {
-      return `$${currentProduct.originalPriceUsd.toFixed(2)}`;
+      const oUsd = parseFloat(String(currentProduct.originalPriceUsd).replace(/[^0-9.]/g, ''));
+      if (!isNaN(oUsd)) return `$${oUsd.toFixed(2)}`;
     }
-    return `$${(amount / 25000).toFixed(2)}`;
+    return `$${(numAmount / 25000).toFixed(2)}`;
   }
-  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(numAmount);
 }
 
 function renderCheckoutModal(product) {

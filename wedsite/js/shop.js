@@ -1537,14 +1537,23 @@ function renderShopPage() {
     const shop = prod.shopName || prod.brand || 'Partner Store';
     const rating = prod.rating || 4.8;
 
+    const parsedPriceNum = parseFloat(String(prod.price ?? '').replace(/[^0-9.]/g, '')) || 0;
+    const parsedOrigNum = parseFloat(String(prod.originalPrice ?? '').replace(/[^0-9.]/g, '')) || 0;
+    const parsedPriceUsd = parseFloat(String(prod.priceUsd ?? '').replace(/[^0-9.]/g, ''));
+    const parsedOrigUsd = parseFloat(String(prod.originalPriceUsd ?? '').replace(/[^0-9.]/g, ''));
+
     let priceStr = '';
     let origStr = '';
     if (curr === 'USD') {
-      priceStr = '$' + (prod.priceUsd ? prod.priceUsd.toFixed(2) : (prod.price / 25000).toFixed(2));
-      origStr = prod.originalPriceUsd ? ('$' + prod.originalPriceUsd.toFixed(2)) : (prod.originalPrice ? '$' + (prod.originalPrice / 25000).toFixed(2) : '');
+      const finalUsd = (!isNaN(parsedPriceUsd) && parsedPriceUsd > 0) ? parsedPriceUsd : (parsedPriceNum / 25000);
+      const finalOrigUsd = (!isNaN(parsedOrigUsd) && parsedOrigUsd > 0) ? parsedOrigUsd : (parsedOrigNum > 0 ? (parsedOrigNum / 25000) : 0);
+      priceStr = '$' + finalUsd.toFixed(2);
+      origStr = finalOrigUsd > 0 ? ('$' + finalOrigUsd.toFixed(2)) : '';
     } else {
-      priceStr = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(prod.price);
-      origStr = prod.originalPrice ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(prod.originalPrice) : '';
+      const finalVnd = parsedPriceNum > 0 ? parsedPriceNum : ((!isNaN(parsedPriceUsd) && parsedPriceUsd > 0) ? Math.round(parsedPriceUsd * 25000) : 0);
+      const finalOrigVnd = parsedOrigNum > 0 ? parsedOrigNum : ((!isNaN(parsedOrigUsd) && parsedOrigUsd > 0) ? Math.round(parsedOrigUsd * 25000) : 0);
+      priceStr = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(finalVnd);
+      origStr = finalOrigVnd > 0 ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(finalOrigVnd) : '';
     }
 
     const affLink = prod.affiliateUrl || 'https://amazon.com';

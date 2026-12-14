@@ -802,7 +802,7 @@
         const activeTitle = lang === 'vi' ? (post.titleVi || post.title) : (lang === 'zh' ? (post.titleZh || post.title) : (post.title || post.titleEn));
         const activeCategory = lang === 'vi' ? (post.categoryVi || post.category) : (lang === 'zh' ? (post.categoryZh || post.category) : (post.categoryEn || post.category));
         const activeExcerpt = lang === 'vi' ? (post.excerptVi || post.excerpt) : (lang === 'zh' ? (post.excerptZh || post.excerpt) : (post.excerpt || post.excerptEn));
-        const activeBtnText = 'ORDER NOW';
+        const activeBtnText = lang === 'vi' ? (post.btnTextVi || 'ĐẶT HÀNG NGAY') : (lang === 'zh' ? (post.btnTextZh || '立即前往订购') : (post.btnText || 'ORDER NOW'));
 
         // Populate elements
         document.title = activeTitle + " | Smart Picks Review";
@@ -905,8 +905,6 @@
         } else {
           couponSection.classList.add('hidden');
         }
-
-        const activeBtnText = lang === 'vi' ? (post.btnTextVi || 'ĐẶT HÀNG NGAY') : (lang === 'zh' ? (post.btnTextZh || '立即前往订购') : (post.btnText || 'ORDER NOW'));
 
         // Body texts
         const activeIntro = (lang === 'vi' ? (post.introVi || post.intro) : (lang === 'zh' ? (post.introZh || post.intro) : (post.intro || post.introEn))) || activeExcerpt;
