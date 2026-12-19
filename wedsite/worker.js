@@ -39,10 +39,33 @@ const ADMIN_ACCOUNTS = [
 const ADMIN_EMAIL = 'xuanlongtran921@gmail.com';
 const ADMIN_PASS = '1532004Long@';
 
+const SITE_ID = 'smartpicks-website';
+const SITE_KV_PREFIX = 'site:smartpicks_v1:';
+
+function createSiteScopedKV(kv, prefix) {
+  if (!kv || !prefix) return kv;
+  return {
+    get: (key, opts) => kv.get(prefix + key, opts),
+    put: (key, val, opts) => kv.put(prefix + key, val, opts),
+    delete: (key) => kv.delete(prefix + key),
+    list: async (opts = {}) => {
+      const res = await kv.list({ ...opts, prefix: prefix + (opts.prefix || '') });
+      return {
+        ...res,
+        keys: (res.keys || []).map(k => ({
+          ...k,
+          name: k.name.startsWith(prefix) ? k.name.slice(prefix.length) : k.name
+        }))
+      };
+    }
+  };
+}
+
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS, DELETE',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+  'X-Site-Id': SITE_ID,
 };
 
 // In-memory fallback if KV namespace is not yet bound
@@ -1014,7 +1037,18 @@ function getFallbackScrapedInfo(targetUrl) {
 
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, rawEnv, ctx) {
+    // Isolate ALL KV operations strictly to Smart Picks Review (site:smartpicks_v1:)
+    // so smartpicksreview.online NEVER shares or collides with gearpulse.pro or techpicks KV data!
+    const scopedKv = rawEnv && rawEnv.POSTS_KV ? createSiteScopedKV(rawEnv.POSTS_KV, SITE_KV_PREFIX) : null;
+    const env = rawEnv ? new Proxy(rawEnv, {
+      get(target, prop) {
+        if (prop === 'POSTS_KV') return scopedKv;
+        const val = target[prop];
+        return typeof val === 'function' ? val.bind(target) : val;
+      }
+    }) : rawEnv;
+
     const url = new URL(request.url);
 
     // Redirect apex domain smartpicksreview.online to www.smartpicksreview.online

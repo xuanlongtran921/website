@@ -1,3 +1,17 @@
+// One-time cache purge after SmartPicks KV isolation (clears any stale GearPulse data cached in browser)
+(function() {
+  try {
+    if (localStorage.getItem('smartpicks_kv_epoch') !== 'sp_isolated_v1') {
+      [
+        'smartpicks_posts_cache', 'smartpicks_pinned_cache', 'smartpicks_ticker_cache',
+        'smartpicks_shop_products_cache', 'smartpicks_home_articles_cache',
+        'GearPulse_posts_cache', 'GearPulse_shop_products_cache', 'GearPulse_home_articles_cache', 'GearPulse_ticker_cache'
+      ].forEach(function(k) { localStorage.removeItem(k); });
+      localStorage.setItem('smartpicks_kv_epoch', 'sp_isolated_v1');
+    }
+  } catch (e) {}
+})();
+
 
 // -------------------------------------------------------------
 // Interactive In-Page Product Filtering (Zero Page Reload)
